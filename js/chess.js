@@ -80,16 +80,16 @@ PB.chessKit={E,pc,path:k=>PS[k].join('')};
 const NAME={};['pawn','knight','bishop','rook','queen','king'].forEach((n,i)=>{const c='pnbrqk'[i];NAME[c]='black '+n;NAME[c.toUpperCase()]='white '+n});
 
 PB.css(`.chs{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;justify-content:center;width:min(920px,94vw)}
-.cb{position:relative;width:min(560px,94vw,calc(100vh - 150px));min-width:280px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));border-radius:1px;overflow:hidden;box-shadow:0 0 0 7px #666666;touch-action:none;margin:7px}
+.cb{position:relative;width:min(560px,94vw,calc(100vh - 150px));min-width:280px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));border-radius:4px;overflow:hidden;touch-action:none;margin:0}
 .cb .q{position:relative;display:grid;place-items:center;border:0;padding:0;margin:0;cursor:pointer}
-.cb .l{background:#ffffff}.cb .d{background:#aaaaaa}
+.cb .l{background:#eaedd0}.cb .d{background:#749c53}
 .cb .last::before,.cb .sel::before{content:'';position:absolute;inset:0;background:rgba(255,210,63,.5)}.cb .sel::before{background:rgba(255,200,40,.8)}
 .cb .chk{background-image:radial-gradient(circle,#ff2e55 0,rgba(255,46,85,.65) 38%,transparent 72%)}
 .cb svg{position:relative;width:88%;height:88%;z-index:1;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(11,14,36,.25))}
 .cb .dot::after{content:'';position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(17,21,46,.3);z-index:2}
 .cb .ring::after{content:'';position:absolute;inset:5%;border-radius:50%;border:clamp(3px,.9vw,6px) solid rgba(17,21,46,.3);z-index:2}
 .cb .co{position:absolute;font:800 clamp(9px,1.6vw,12px) Nunito,sans-serif;z-index:1;pointer-events:none}.cb .cf{right:4px;bottom:1px}.cb .cr{left:4px;top:1px}
-.cb .l .co{color:#8a8a8a}.cb .d .co{color:#ffffff}.cb .lift svg{opacity:.3}
+.cb .l .co{color:#749c53}.cb .d .co{color:#eaedd0}.cb .lift svg{opacity:.3}
 .chs .ghost{position:fixed;pointer-events:none;z-index:60;transform:translate(-50%,-55%) scale(1.15);filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}.chs .ghost svg{width:100%;height:100%}
 .cside{flex:1 1 260px;max-width:340px;display:grid;gap:12px}
 .cpan{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 3px 0 var(--line)}

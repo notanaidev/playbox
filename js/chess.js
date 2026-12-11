@@ -55,10 +55,11 @@ function evaluate(s){const b=s.b;let sc=0,np=0;for(const p of b)if(p&&p!='p'&&p!
 const order=ms=>{for(const m of ms)m.o=(m.x?10*V[m.x.toLowerCase()]-V[m.p.toLowerCase()]/10+1000:0)+(m.pr?800:0);return ms.sort((a,b)=>b.o-a.o)};
 function quiesce(s,a,bt,d){const sp=evaluate(s);if(sp>=bt)return bt;if(sp>a)a=sp;if(d<=0)return a;
  for(const m of order(pseudo(s,true))){const n=make(s,m);if(inCheck(n,s.t))continue;const v=-quiesce(n,-bt,-a,d-1);if(v>=bt)return bt;if(v>a)a=v}return a}
-function search(s,d,a,bt,ply){if(d<=0)return quiesce(s,a,bt,4);let any=0;
+let QD=4;
+function search(s,d,a,bt,ply){if(d<=0)return quiesce(s,a,bt,QD);let any=0;
  for(const m of order(pseudo(s))){const n=make(s,m);if(inCheck(n,s.t))continue;any=1;const v=-search(n,d-1,-bt,-a,ply+1);if(v>=bt)return bt;if(v>a)a=v}
  return any?a:inCheck(s)?-30000+ply:0}
-function best(s,depth,noise=0){const ms=order(legal(s));let bm=ms[0],bv=-1e9;
+function best(s,depth,noise=0,qd=4){QD=qd;const ms=order(legal(s));let bm=ms[0],bv=-1e9;
  for(const m of ms){const v=(noise?-search(make(s,m),depth-1,-1e9,1e9,1)+(Math.random()*2-1)*noise:-search(make(s,m),depth-1,-1e9,-bv,1));if(v>bv){bv=v;bm=m}}
  return bm}
 function san(s,m,lm){if(m.cs)return m.t>m.f?'O-O':'O-O-O';const F=i=>'abcdefgh'[i&7],R=i=>8-(i>>3),Q=i=>F(i)+R(i),u=m.p.toUpperCase();let o='';
@@ -104,19 +105,21 @@ PB.css(`.chs{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;justify
 .prom{inset:0;background:rgba(10,14,40,.72);place-content:center;font:600 22px Fredoka,sans-serif}
 .prom div{display:flex;gap:8px}.prom button{width:clamp(56px,14vw,80px);aspect-ratio:1;border-radius:14px;border:0;background:#e6ebff;padding:4px}.prom svg{width:100%;height:100%}
 .cban{left:7%;right:7%;top:32%;background:rgba(10,14,40,.9);border-radius:18px;padding:20px}.cban h3{font-size:clamp(22px,4vw,30px)}.cban div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.cban .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.celo{display:flex;align-items:center;gap:8px}.celo label{font-weight:800;color:var(--mut)}.celo input{width:5.2em;font:600 20px Fredoka,sans-serif;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.erng{width:100%;margin:10px 0 2px;accent-color:#2e5bff;height:28px}.enote{margin:0;font-size:14px;color:var(--mut)}
 .think::after{content:'…';animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}`);
 
-PB.G.chess={name:'Chess',cat:'Board',blurb:'Take on the computer at three levels, or a friend.',
-help:'Click a piece, or drag it, to see where it can go. Undo takes back your last move. Beat the computer to score: 1 point on Easy, 3 on Medium, 5 on Hard.',
+PB.G.chess={name:'Chess',cat:'Board',blurb:'Take on the computer at any Elo from 400 to 1800, or a friend.',
+help:'Click a piece, or drag it, to see where it can go. Undo takes back your last move. Set the computer anywhere from 400 to 1800 Elo, in steps of 10. Beating it scores its Elo divided by 100, so a win at 1350 is worth 14 points.',
 art:`<rect width="160" height="100" fill="#1b2470"/>${[...Array(40)].map((_,i)=>`<rect x="${(i%8)*20}" y="${(i/8|0)*20}" width="20" height="20" fill="${((i%8)+(i/8|0))%2?'#7b90ea':'#e6ebff'}"/>`).join('')}<rect y="66" width="160" height="34" fill="#1b2470" opacity=".25"/><g transform="translate(20,10) scale(1.85)">${inner('N')}</g><g transform="translate(74,6) scale(1.95)">${inner('k')}</g>`,
 start(h){
- const st=h.store,opt={mode:st.get('chess-mode','cpu'),lvl:+st.get('chess-lvl',1),me:st.get('chess-me','w')};
+ const st=h.store,opt={mode:st.get('chess-mode','cpu'),elo:+st.get('chess-elo',1200),me:st.get('chess-me','w')};
  let s,hist,keys,sel=-1,flip=false,lastM=null,busy=0,token=0,over='',legalNow=[],drag=null,ghost=null,pts=0;
  const root=document.createElement('div');root.className='chs';
  root.innerHTML=`<div class="cb" role="grid" aria-label="Chess board"></div><div class="cside">
  <div class="cpan"><div class="cst" aria-live="polite"></div><div class="ccap"></div><div class="ccap"></div></div>
  <div class="cpan"><h4>Opponent</h4><div class="copts" data-g="mode"><button class="chip" data-v="cpu">Computer</button><button class="chip" data-v="2p">Two players</button></div>
-  <div class="cpu"><h4 style="margin-top:12px">Level</h4><div class="copts" data-g="lvl"><button class="chip" data-v="0">Easy</button><button class="chip" data-v="1">Medium</button><button class="chip" data-v="2">Hard</button></div>
+  <div class="cpu"><h4 style="margin-top:12px">Computer strength</h4><div class="celo"><button class="chip" data-e="-10" aria-label="10 Elo lower">−</button><label><input type="number" min="400" max="1800" step="10" aria-label="Computer Elo"> Elo</label><button class="chip" data-e="10" aria-label="10 Elo higher">+</button></div><input class="erng" type="range" min="400" max="1800" step="10" aria-label="Computer Elo slider"><p class="enote"></p>
   <h4 style="margin-top:12px">You play</h4><div class="copts" data-g="me"><button class="chip" data-v="w">White</button><button class="chip" data-v="b">Black</button></div></div></div>
  <div class="cpan"><h4>Moves</h4><div class="cmv"></div></div>
  <div class="copts"><button class="chip" data-a="undo">Undo</button><button class="chip" data-a="flip">Flip board</button><button class="chip" data-a="new">New game</button></div></div>`;
@@ -149,7 +152,7 @@ start(h){
  function banner(){const el=document.createElement('div');el.className='cban';el.innerHTML='<h3></h3><div><button class="play">New game</button><button class="chip">See board</button></div>';
   el.querySelector('h3').textContent=over;board.append(el);const[a,b]=el.querySelectorAll('button');a.onclick=newGame;b.onclick=()=>el.remove()}
  function finish(w,why){if(w=='d'){over=why;h.sfx.step()}
-  else if(opt.mode=='cpu'){const won=w==opt.me;over=won?`Checkmate. You win!`:'Checkmate. The computer wins.';if(won){pts+=[1,3,5][opt.lvl];h.score(pts);h.sfx.win()}else h.sfx.lose()}
+  else if(opt.mode=='cpu'){const won=w==opt.me;over=won?`Checkmate. You win!`:'Checkmate. The computer wins.';if(won){pts+=Math.round(opt.elo/100);h.score(pts);h.sfx.win()}else h.sfx.lose()}
   else{over=`Checkmate. ${w=='w'?'White':'Black'} wins!`;h.sfx.win()}}
  function doMove(m,anim=true){const sn=E.san(s,m,legalNow.length?legalNow:E.legal(s));hist.push({s,m,san:sn});s=E.make(s,m);keys.push(E.key(s));lastM=m;sel=-1;
   const chk=E.inCheck(s),next=E.legal(s);
@@ -159,9 +162,16 @@ start(h){
   else if(E.insufficient(s))finish('d','Draw: not enough pieces left to mate');
   if(!over)(chk?h.sfx.check:m.x?h.sfx.capture:h.sfx.move)();else if(m.x)h.sfx.capture();
   render(anim?m:null);if(!over&&!human())think()}
- function think(){busy=1;status();const my=++token,lv=opt.lvl;
+ // Elo -> search settings. Estimates, not a measured rating: blunders and noise fall and depth rises as Elo goes up.
+ const eloCfg=e=>{const t=(a,b,lo,hi)=>lo+(hi-lo)*Math.max(0,Math.min(1,(e-a)/(b-a)));
+  if(e<800)return{d:1,q:0,noise:t(400,800,260,120),blunder:t(400,800,.45,.15)};
+  if(e<1200)return{d:1,q:4,noise:t(800,1200,120,60),blunder:t(800,1200,.15,.05)};
+  if(e<1500)return{d:2,q:4,noise:t(1200,1500,60,20),blunder:t(1200,1500,.05,.01)};
+  if(e<1700)return{d:3,q:4,noise:t(1500,1700,20,6),blunder:0};
+  return{d:4,q:4,noise:t(1700,1800,6,0),blunder:0}};
+ function think(){busy=1;status();const my=++token,cf=eloCfg(opt.elo);
   h.after(380,()=>{if(my!=token)return;const ms=E.legal(s);
-   const m=lv==0&&Math.random()<.2?ms[Math.random()*ms.length|0]:E.best(s,[1,2,4][lv],[90,15,0][lv]);
+   const m=Math.random()<cf.blunder?ms[Math.random()*ms.length|0]:E.best(s,cf.d,cf.noise,cf.q);
    if(my!=token)return;busy=0;legalNow=ms;doMove(m)})}
  function undo(){if(!hist.length)return;token++;busy=0;over='';let n=opt.mode=='cpu'&&human()?2:1;n=Math.min(n,hist.length);
   for(let i=0;i<n;i++){s=hist.pop().s;keys.pop()}lastM=hist.length?hist[hist.length-1].m:null;sel=-1;h.sfx.tap();render();if(!human())think()}
@@ -185,8 +195,14 @@ start(h){
  h.on(board,'pointerup',endDrag);h.on(board,'pointercancel',endDrag);
  h.on(root,'click',e=>{const b=e.target.closest('[data-g] button,[data-a]');if(!b)return;
   if(b.dataset.a){({undo,flip:()=>{flip=!flip;render()},new:newGame})[b.dataset.a]();return}
-  const g=b.closest('[data-g]').dataset.g,v=g=='lvl'?+b.dataset.v:b.dataset.v;if(opt[g]===v)return;opt[g]=v;st.set('chess-'+g,v);
-  if(g=='lvl'){syncOpts();return}newGame()});
+  const g=b.closest('[data-g]').dataset.g,v=b.dataset.v;if(opt[g]===v)return;opt[g]=v;st.set('chess-'+g,v);
+  newGame()});
+ const eNum=root.querySelector('.celo input'),eRng=root.querySelector('.erng'),eNote=root.querySelector('.enote');
+ const setElo=v=>{v=Math.round(Math.max(400,Math.min(1800,+v||1200))/10)*10;opt.elo=v;st.set('chess-elo',v);eNum.value=eRng.value=v;
+  eNote.textContent=v<800?'Beginner: still learning how the pieces move':v<1200?'Casual: hangs pieces now and then':v<1500?'Club player: rarely blunders':v<1700?'Strong club player':'Expert: the strongest it gets'};
+ setElo(opt.elo);
+ h.on(eRng,'input',()=>setElo(eRng.value));h.on(eNum,'change',()=>setElo(eNum.value));
+ h.on(root,'click',e=>{const b=e.target.closest('[data-e]');if(b)setElo(opt.elo+ +b.dataset.e)});
  newGame();
 }};
 })();

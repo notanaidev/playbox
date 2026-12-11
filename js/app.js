@@ -1,7 +1,7 @@
 {
-const $=s=>document.querySelector(s),G=PB.G,ids=['chess','checkers','connect4','ttt','solitaire','sudoku','memory','wordsearch','crossword'].filter(id=>G[id]);
-const INFO={chess:'1–2 players',checkers:'1–2 players',connect4:'1–2 players',ttt:'1–2 players',solitaire:'1 player',sudoku:'1 player',memory:'1 player',wordsearch:'1 player',crossword:'1 player'};
-const NEW=new Set(['checkers','wordsearch','crossword']);
+const $=s=>document.querySelector(s),G=PB.G,ids=['chess','checkers','connect4','battleship','ttt','solitaire','blackjack','word','sudoku','memory','wordsearch','crossword'].filter(id=>G[id]);
+const INFO={chess:'1–2 players',checkers:'1–2 players',connect4:'1–2 players',ttt:'1–2 players',solitaire:'1 player',sudoku:'1 player',memory:'1 player',wordsearch:'1 player',crossword:'1 player',blackjack:'1 player',battleship:'1 player',word:'1 player, new word daily'};
+const NEW=new Set(['blackjack','battleship','word']);
 // Flat, consistent icons: one colour field per game, one white glyph.
 const T=(x,y,t,sz=17,f='#fff')=>`<text x="${x}" y="${y}" fill="${f}" font-family="Geist,sans-serif" font-weight="600" font-size="${sz}" text-anchor="middle">${t}</text>`;
 const ICON={
@@ -13,6 +13,9 @@ const ICON={
  sudoku:['#475569',`<rect x="56" y="26" width="48" height="48" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M72 26v48M88 26v48M56 42h48M56 58h48" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>${T(64,40,'5',12)}${T(96,56,'3',12)}${T(80,72,'9',12)}${T(80,40,'1',12,'#ffffff80')}`],
  memory:['#0e7490',`<rect x="54" y="28" width="24" height="34" rx="4" fill="#fff"/><circle cx="66" cy="45" r="5" fill="#0e7490"/><rect x="83" y="38" width="24" height="34" rx="4" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M95 49l5 6-5 6-5-6z" fill="#fff" opacity=".6"/>`],
  wordsearch:['#a16207',`<rect x="44" y="37" width="72" height="26" rx="13" fill="none" stroke="#fff" stroke-width="2.5"/>${[...'WORD'].map((c,i)=>T(58+i*15,56,c,15)).join('')}${[...'XKQP'].map((c,i)=>T(58+i*15,30,c,11,'#ffffff70')).join('')}${[...'NTBS'].map((c,i)=>T(58+i*15,82,c,11,'#ffffff70')).join('')}`],
+ blackjack:['#b91c1c',`<g transform="rotate(-9 70 50)"><rect x="52" y="24" width="34" height="48" rx="4" fill="#fff" opacity=".55"/></g><g transform="rotate(7 92 50)"><rect x="74" y="25" width="34" height="48" rx="4" fill="#fff"/></g>${T(91,57,'21',17,'#b91c1c')}`],
+ battleship:['#1e3a8a',`${[...Array(16)].map((_,i)=>`<rect x="${51+(i%4)*15}" y="${21+(i/4|0)*15}" width="13" height="13" rx="2" fill="#fff" fill-opacity=".18"/>`).join('')}<rect x="51" y="51" width="43" height="13" rx="6.5" fill="#fff"/><circle cx="102" cy="27.5" r="4.5" fill="#ff5a5f"/><circle cx="72.5" cy="27.5" r="2.5" fill="#fff" opacity=".8"/>`],
+ word:['#3a9a5b',`${[0,1,2,3,4].map(i=>`<rect x="${45+i*14.5}" y="43" width="12.5" height="12.5" rx="2" fill="${i==1?'#f2c14e':i==3?'#ffffff55':'#fff'}"/>`).join('')}${[0,1,2,3,4].map(i=>`<rect x="${45+i*14.5}" y="28" width="12.5" height="12.5" rx="2" fill="#ffffff40"/><rect x="${45+i*14.5}" y="58" width="12.5" height="12.5" rx="2" fill="none" stroke="#ffffff70"/>`).join('')}`],
  crossword:['#e6eaee',[...Array(16)].map((_,i)=>{const x=50+(i%4)*15,y=20+(i/4|0)*15,bl=[2,7,8,13].includes(i);return `<rect x="${x}" y="${y}" width="14" height="14" fill="${bl?'#0f1419':'#fff'}" stroke="#0f1419" stroke-width="1.2"/>`}).join('')+T(57,32,'C',10,'#0f1419')+T(72,32,'A',10,'#0f1419')+T(57,47,'U',10,'#0f1419')]};
 let cat='All',cur=null;const cats=['All','Board','Cards','Puzzle','Words'];
 const best=id=>+PB.store.get(id,0)||0;

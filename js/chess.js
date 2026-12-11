@@ -1,5 +1,5 @@
 // Chess: full rules (castling, en passant, promotion, check, mate, stalemate, 50-move, repetition,
-// insufficient material) and an alpha-beta computer opponent with piece-square tables.
+// insufficient material). The computer is Stockfish (js/sf); the built-in alpha-beta engine is the fallback.
 (()=>{
 const E=(()=>{/*ENGINE*/
 const N8=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],D8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
@@ -78,6 +78,21 @@ const ICON="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18 M 24,1
 const inner=p=>PS[p];
 const pc=p=>`<svg viewBox="0 0 45 45" aria-hidden="true">${PS[p]}</svg>`;
 PB.chessKit={E,pc,path:()=>ICON};
+
+// Stockfish 19 lite (GPL v3, js/sf/) in a worker, loaded on first use. One search at a time:
+// a new request stops the running one and waits for its bestmove before starting.
+const SF=(()=>{let w,ready,cur=null,next=null;
+ const start=j=>{cur=j;j.cmds.forEach(c=>w.postMessage(c))};
+ const line=l=>{if(!cur)return;
+  if(l.startsWith('info')&&l.includes(' pv ')){const k=+(l.match(/ multipv (\d+)/)||[0,1])[1],cp=l.match(/ score (cp|mate) (-?\d+)/);
+   if(cp)cur.lines[k-1]={mv:l.split(' pv ')[1].split(' ')[0],v:cp[1]=='cp'?+cp[2]:(+cp[2]>0?1e5-+cp[2]:-1e5-+cp[2])}}
+  else if(l.startsWith('bestmove')){const j=cur;cur=null;j.res(j.stale?null:{best:l.split(' ')[1],lines:j.lines.filter(Boolean)});if(next){const n=next;next=null;start(n)}}};
+ return{
+  init(){return ready||=new Promise(res=>{try{w=new Worker(new URL('js/sf/stockfish-19-lite-single.js',document.baseURI))}catch{return res(false)}
+   const t=setTimeout(()=>res(false),10000);w.onerror=()=>{clearTimeout(t);res(false)};
+   w.onmessage=e=>{const l=String(e.data);if(l=='uciok'){clearTimeout(t);res(true)}else line(l)};w.postMessage('uci')})},
+  go(cmds){return new Promise(res=>{const j={cmds,res,lines:[],stale:false};
+   if(cur){cur.stale=true;w.postMessage('stop');next?.res(null);next=j}else start(j)})}}})();
 const NAME={};['pawn','knight','bishop','rook','queen','king'].forEach((n,i)=>{const c='pnbrqk'[i];NAME[c]='black '+n;NAME[c.toUpperCase()]='white '+n});
 
 PB.css(`.chs{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;justify-content:center;width:min(920px,94vw)}
@@ -172,10 +187,23 @@ start(h){
   if(e<2000)return{d:4,q:4,noise:t(1700,2000,6,0),blunder:0,ms:2500};
   if(e<2500)return{d:5,q:6,noise:0,blunder:0,ms:3500};
   return{d:7,q:6,noise:0,blunder:0,ms:t(2500,3000,4500,7000)}};
- function think(){busy=1;status();const my=++token,cf=eloCfg(opt.elo);
-  h.after(380,()=>{if(my!=token)return;const ms=E.legal(s);
-   const m=Math.random()<cf.blunder?ms[Math.random()*ms.length|0]:E.best(s,cf.d,cf.noise,cf.q,cf.ms||0);
-   if(my!=token)return;busy=0;legalNow=ms;doMove(m)})}
+ const SQ=i=>'abcdefgh'[i&7]+(8-(i>>3)),uci=m=>SQ(m.f)+SQ(m.t)+(m.pr?m.pr.toLowerCase():'');
+ // 1320+ uses Stockfish's own calibrated limiter (its floor is 1320). Below that, Stockfish lists its top 10 moves
+ // and we pick worse ones on purpose: a random move with chance `blunder`, else a softmax over centipawn loss.
+ async function sfPick(ms){const e=opt.elo,pos='position startpos'+(hist.length?' moves '+hist.map(x=>uci(x.m)).join(' '):'');
+  if(e>=1320){const r=await SF.go(['setoption name MultiPV value 1','setoption name UCI_LimitStrength value true','setoption name UCI_Elo value '+e,pos,'go movetime '+(e<2000?800:e<2600?1600:2600)]);return r&&r.best}
+  const x=(e-100)/1220;if(Math.random()<.6*(1-x)**1.5)return uci(ms[Math.random()*ms.length|0]);
+  const r=await SF.go(['setoption name UCI_LimitStrength value false','setoption name MultiPV value 10',pos,'go depth '+(x<.5?6:10)]);
+  if(!r||!r.lines.length)return r&&r.best;const T=25+300*(1-x),top=r.lines[0].v,wt=r.lines.map(l=>Math.exp(-Math.min(3000,top-l.v)/T));
+  let p=Math.random()*wt.reduce((a,b)=>a+b);for(let i=0;i<wt.length;i++)if((p-=wt[i])<=0)return r.lines[i].mv;return r.best}
+ const timeout=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
+ function think(){busy=1;status();const my=++token,t0=Date.now();
+  h.after(80,async()=>{if(my!=token)return;const ms=E.legal(s);let m=null;
+   if(await SF.init()&&my==token){const u=await Promise.race([sfPick(ms),timeout(12000)]);m=ms.find(x=>uci(x)==u)}
+   if(my!=token||!root.isConnected)return;
+   if(!m){const cf=eloCfg(opt.elo);m=Math.random()<cf.blunder?ms[Math.random()*ms.length|0]:E.best(s,cf.d,cf.noise,cf.q,cf.ms||0)}
+   const wait=380-(Date.now()-t0);if(wait>0)await timeout(wait);if(my!=token||!root.isConnected)return;
+   busy=0;legalNow=ms;doMove(m)})}
  function undo(){if(!hist.length)return;token++;busy=0;over='';let n=opt.mode=='cpu'&&human()?2:1;n=Math.min(n,hist.length);
   for(let i=0;i<n;i++){s=hist.pop().s;keys.pop()}lastM=hist.length?hist[hist.length-1].m:null;sel=-1;h.sfx.tap();render();if(!human())think()}
  function promote(ms,anim){const w=s.t=='w',el=document.createElement('div');el.className='prom';
@@ -202,7 +230,7 @@ start(h){
   newGame()});
  const eNum=root.querySelector('.celo input'),eRng=root.querySelector('.erng'),eNote=root.querySelector('.enote');
  const setElo=v=>{v=Math.round(Math.max(100,Math.min(3000,+v||1200))/10)*10;opt.elo=v;st.set('chess-elo',v);eNum.value=eRng.value=v;
-  eNote.textContent=v<400?'Brand new: mostly random moves':v<800?'Beginner: still learning how the pieces move':v<1200?'Casual: hangs pieces now and then':v<1500?'Club player: rarely blunders':v<1700?'Strong club player':v<2000?'Expert: thinks for up to 2–3 seconds':'Thinks longer and deeper. The engine tops out around 2000 real Elo, so settings above that are its best effort, not true master strength'};
+  eNote.textContent=v<400?'Brand new: mostly random moves':v<800?'Beginner: still learning how the pieces move':v<1200?'Casual: hangs pieces now and then':v<1500?'Club player: rarely blunders':v<1700?'Strong club player':v<2000?'Expert':v<2500?'Master: Stockfish thinks for about 2 seconds':'Grandmaster and beyond: full-strength Stockfish thinking'};
  setElo(opt.elo);
  h.on(eRng,'input',()=>setElo(eRng.value));h.on(eNum,'change',()=>setElo(eNum.value));
  h.on(root,'click',e=>{const b=e.target.closest('[data-e]');if(b)setElo(opt.elo+ +b.dataset.e)});

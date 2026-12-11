@@ -38,3 +38,5 @@ then add a `<script src="js/mygame.js"></script>` tag before `js/app.js` in `ind
 ## Credits
 
 Chess pieces by Uray M. János (2013–2018), based on the Wikimedia Commons chess set, licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+The chess computer is [Stockfish](https://stockfishchess.org) 19, lite single-threaded WebAssembly build from [stockfish.js](https://github.com/nmrugg/stockfish.js) by Nathan Rugg, in `js/sf/`. It is licensed GPL v3 (see `js/sf/COPYING.txt`); source code is available at those links.

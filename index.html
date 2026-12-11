@@ -1,142 +1,188 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playbox</title>
-<meta name="claude:search" content="Playbox is an ad-free site of classic tabletop games: Chess, Solitaire, Connect Four, Sudoku, Memory and Tic-tac-toe, playable in the browser against the computer or a friend. The home page is a shelf of illustrated game boxes under a live chessboard that replays a famous game. Chess lets you set the computer anywhere from 100 to 3000 Elo.">
+<meta name="claude:search" content="Playbox is an ad-free site of classic tabletop games: Chess, Solitaire, Connect Four, Sudoku, Memory and Tic-tac-toe, playable against the computer or a friend. Styled like a GitHub dashboard: a sidebar of your games, a greeting with a game finder, games listed like repositories, a changelog card and a live chessboard replaying a famous game. Each game opens on a repository-style page with tabs and a How to play readme.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* Plan: the home page is a games cupboard. Cobalt is the brand; each game is a physical box on a shelf. One bold moment: the live board in the hero. */
-:root{color-scheme:light dark;--bg:light-dark(#eef1fa,#0d1030);--ink:light-dark(#141834,#eef1ff);--card:light-dark(#fff,#181e4a);--line:light-dark(#d9def3,#2a3170);--blue:light-dark(#2e5bff,#2a4be0);--deep:light-dark(#1b3bd1,#1a2fa8);--pink:#ff4f8b;--sun:#ffd23f;--mut:light-dark(#5b628a,#a9b0dc);--shelf:light-dark(#c9d0ec,#262d6b);--shelf2:light-dark(#aeb7e0,#1c2258);--tbl1:light-dark(#e3e8fb,#182059);--tbl2:light-dark(#eef1fa,#0d1030)}
+/* Inspired by GitHub's dashboard and repository pages, as the user asked: neutral canvas, 1px borders, 6px radii, blue links, green primary buttons. */
+:root{color-scheme:light dark;--font:"Mona Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+ --bg:light-dark(#ffffff,#0d1117);--hdr:light-dark(#f6f8fa,#010409);--card:light-dark(#f6f8fa,#151b23);--line:light-dark(#d1d9e0,#3d444d);--soft:light-dark(#d1d9e0b3,#3d444db3);
+ --ink:light-dark(#1f2328,#f0f6fc);--mut:light-dark(#59636e,#9198a1);--blue:light-dark(#0969da,#4493f8);--green:light-dark(#1f883d,#238636);--greenh:light-dark(#1a7f37,#29903b);
+ --btn:light-dark(#f6f8fa,#212830);--btnh:light-dark(#eff2f5,#262c36);--sel:light-dark(#ddf4ff,#388bfd1a);--pink:#f78166;--sun:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;font-weight:600}
-button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.w{max-width:1180px;margin:auto;padding:0 20px}
-.play{background:var(--sun);color:#141834;border:0;border-radius:14px;padding:12px 24px;font:600 19px Fredoka,sans-serif;min-height:48px;box-shadow:0 5px 0 #c99a00;transition:transform .08s}
-.play:active{transform:translateY(4px);box-shadow:0 1px 0 #c99a00}
-.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 15px;min-height:44px;font-weight:800;transition:background .15s,border-color .15s}
-.chip:hover{border-color:var(--blue)}
-.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font);overflow-x:clip}
+h1,h2,h3{font-family:var(--font);line-height:1.25;margin:0;font-weight:600}
+button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chip,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:5px 14px;border:1px solid var(--line);border-radius:6px;background:var(--btn);color:var(--ink);font:500 14px var(--font);transition:background .1s}
+.chip:hover,.btn:hover{background:var(--btnh)}
+.chip[aria-pressed=true]{background:var(--sel);border-color:var(--blue);color:var(--blue)}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:5px 16px;border:1px solid #1f232826;border-radius:6px;background:var(--green);color:#fff;font:600 14px var(--font)}
+.play:hover{background:var(--greenh)}
 .row{display:flex;justify-content:center;gap:8px;margin:10px auto;align-items:center;flex-wrap:wrap}
+.lbl{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 7px;font-size:12px;font-weight:500;color:var(--mut);line-height:18px}
+.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.cpan,.tsb div,.sdpad button,.c4 ,.ttt{box-shadow:none!important}.cpan,.tsb div{border:1px solid var(--line);border-radius:6px!important;background:var(--bg)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-.top{display:flex;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:600 27px Fredoka,sans-serif;color:#fff;text-decoration:none;letter-spacing:.01em}
-.srch{flex:1 1 220px;max-width:380px;margin-left:auto;position:relative}
-.srch svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);pointer-events:none}
-.srch input{width:100%;font:inherit;font-size:16px;padding:10px 16px 10px 44px;border-radius:14px;border:2px solid transparent;background:rgba(255,255,255,.16);color:#fff;min-height:46px;transition:background .15s}
-.srch input::placeholder{color:rgba(255,255,255,.75)}.srch input:focus{background:#fff;color:#141834;outline:none;border-color:var(--sun)}
-.hero{background:var(--blue);color:#fff;overflow:hidden}
-.heroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:28px 64px}
-.hero h1{font-size:clamp(46px,7vw,84px);letter-spacing:-.01em;text-shadow:0 5px 0 var(--deep)}
-.hero p{font-size:18px;max-width:30em;margin:18px 0 28px;opacity:.94}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.ghost{border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:14px;padding:11px 22px;font:600 19px Fredoka,sans-serif;min-height:48px}
-.ghost:hover{background:rgba(255,255,255,.12)}
-.demo{margin:0;justify-self:end;width:min(100%,460px)}
-.dboard{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 10px var(--deep),0 22px 0 10px #13299b;transform:rotate(2deg);transition:transform .25s}
-.dboard:hover{transform:rotate(0) scale(1.02)}
-.dboard span{position:relative;display:grid;place-items:center}.dboard .l{background:#e6ebff}.dboard .d{background:#7b90ea}.dboard .lm{box-shadow:inset 0 0 0 100px rgba(255,210,63,.55)}
-.dboard svg{width:88%;height:88%;filter:drop-shadow(0 2px 0 rgba(11,14,36,.25))}
-.demo figcaption{margin-top:34px;font-size:14px;opacity:.85;text-align:right}
-@media(max-width:820px){.heroin{grid-template-columns:minmax(0,1fr);gap:40px}.demo{justify-self:center;max-width:380px}.demo figcaption{text-align:center}}
+.gh{display:flex;align-items:center;gap:12px;height:64px;padding:0 16px;background:var(--hdr);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:14px}
+.logo:hover{text-decoration:none}
+.crumb{color:var(--mut);font-size:14px}.crumb b{color:var(--ink);font-weight:600}
+.find{margin-left:auto;display:flex;align-items:center;gap:8px;width:min(320px,40vw);height:34px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--mut);font-size:14px;text-align:left}
+.find kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font:12px var(--font);line-height:16px}
+.icb{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--mut)}
+.icb:hover{background:var(--btnh);color:var(--ink)}
+#mute .s1,#mute.off .s0,#pause .p1,#pause.on .p0{display:none}#mute.off .s1,#pause.on .p1{display:block}
+@media(max-width:640px){.find span{display:none}.find{width:auto}}
 </style>
-<header class="hero">
- <div class="w top">
-  <a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="5" width="32" height="28" rx="6" fill="#13299b"/><rect x="2" y="2" width="32" height="28" rx="6" fill="#ffd23f"/><path d="M14 9l11 7-11 7z" fill="#141834"/></svg>Playbox</a>
-  <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Find a game" aria-label="Find a game"></label>
- </div>
- <div class="w heroin">
-  <div>
-   <h1>Pull up a chair.</h1>
-   <p>Chess, solitaire, Connect Four and three more table classics, ready the moment you tap. Free, no ads, nothing to sign up for.</p>
-   <div class="ctas"><button class="play" data-go="chess">Play chess</button><button class="ghost" id="rand">Pick a game for me</button></div>
-  </div>
-  <figure class="demo"><button class="dboard" data-go="chess" aria-label="Play chess"></button><figcaption>Replaying Paul Morphy’s Opera Game, Paris 1858</figcaption></figure>
- </div>
+<header class="gh">
+ <a class="logo" href="#"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="16" fill="currentColor"/><path d="M13 10l9 6-9 6z" fill="var(--hdr)"/></svg><span id="crumbs"><span class="crumb"><b>Playbox</b></span></span></a>
+ <button class="find" id="findbtn" aria-label="Find a game"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg><span>Type <kbd>/</kbd> to find a game</span></button>
+ <button id="mute" class="icb" aria-label="Turn sound off" title="Sound"><svg class="s0 ico" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4"/></svg><svg class="s1 ico" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor"/><path d="M11 6l3.5 4m0-4L11 10"/></svg></button>
 </header>
 
 <style>
-main.w{padding:44px 20px 72px}
-.shelfhead{display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:30px}
-.shelfhead h2{font-size:clamp(30px,4vw,40px);margin-right:auto}
+.dash{display:grid;grid-template-columns:320px minmax(0,1fr) 340px;min-height:calc(100vh - 64px)}
+.side{border-right:1px solid var(--line);padding:16px;background:var(--bg)}
+.nav{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:var(--ink);font-weight:600;position:relative}
+.nav.on{background:var(--btnh)}.nav.on::before{content:'';position:absolute;left:-8px;top:6px;bottom:6px;width:4px;border-radius:6px;background:var(--blue)}
+.nav:hover{text-decoration:none;background:var(--btnh)}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:22px 8px 8px;font-size:12px;font-weight:600;color:var(--mut);padding-top:16px;border-top:1px solid var(--line)}
+#side{list-style:none;margin:0;padding:0}
+#side a{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:6px;color:var(--ink);font-weight:500}
+#side a:hover{background:var(--btnh);text-decoration:none}
+#side svg{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);flex:none}
+#side small{margin-left:auto;color:var(--mut);font-size:12px}
+.feed{padding:32px clamp(16px,4vw,48px) 56px;max-width:900px;width:100%;justify-self:center}
+.greet{display:flex;align-items:center;gap:12px;font-size:24px;margin-bottom:16px}
+.ask{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.ask label{display:block}
+#q{width:100%;border:0;background:var(--bg);color:var(--ink);font:16px var(--font);padding:16px;min-height:72px;outline:none;border-bottom:1px solid var(--line)}
+#q::placeholder{color:var(--mut)}
+.askbar{display:flex;align-items:center;gap:8px;padding:8px 10px;flex-wrap:wrap}
 #cats{display:flex;gap:6px;flex-wrap:wrap}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:0;row-gap:44px}
-.slot{display:flex;flex-direction:column}
-.box{position:relative;display:block;margin:0 22px;padding:0;border:0;background:none;text-align:left;border-radius:10px 10px 6px 6px;box-shadow:7px 7px 0 var(--edge);transform-origin:bottom;transition:transform .18s cubic-bezier(.3,1.5,.6,1),box-shadow .18s}
-.box:hover,.box:focus-visible{transform:translateY(-8px) rotate(-1.2deg);box-shadow:9px 14px 0 var(--edge)}
-.box svg{display:block;width:100%;height:auto;border-radius:10px 10px 0 0}
-.box .band{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--edge);color:#fff;padding:9px 14px 10px;border-radius:0 0 6px 6px;font:600 21px Fredoka,sans-serif}
-.box .go{font:800 13px Nunito,sans-serif;background:#fff;color:var(--edge);border-radius:99px;padding:3px 11px;opacity:0;transform:translateX(-6px);transition:opacity .15s,transform .15s}
-.box:hover .go,.box:focus-visible .go{opacity:1;transform:none}
-.box .last{position:absolute;top:10px;left:-6px;background:var(--sun);color:#141834;font:800 12px Nunito,sans-serif;padding:3px 10px;border-radius:4px 99px 99px 4px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
-.ledge{height:14px;margin-top:12px;background:var(--shelf);box-shadow:0 7px 0 var(--shelf2)}
-.info{padding:18px 22px 0}
-.info p{margin:0;color:var(--mut);font-size:15px;line-height:1.45}
-.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.meta span{font-size:13px;font-weight:800;border-radius:8px;padding:3px 9px;background:var(--card);border:2px solid var(--line)}
-.meta .bst{border-color:var(--pink);color:var(--pink)}
-.empty{grid-column:1/-1;padding:30px 22px;font-size:18px;color:var(--mut)}
-footer{border-top:2px solid var(--line);padding-block:22px;font-size:15px;color:var(--mut)}
-footer .w{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+#cats .chip{min-height:30px;padding:3px 12px;border-radius:99px}
+.askbar .btn{margin-left:auto}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px}
+.sec h2{font-size:14px;font-weight:600}.sec span{color:var(--mut);font-size:13px}
+.list{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.grow{display:flex;gap:16px;align-items:center;padding:16px;border-top:1px solid var(--line);background:var(--bg)}
+.grow:first-child{border-top:0}.grow:hover{background:var(--card)}
+.thumb{width:88px;flex:none;border-radius:6px;border:1px solid var(--line);overflow:hidden;padding:0;background:none;display:block}
+.thumb svg{display:block;width:100%;height:auto}
+.gt{flex:1}
+.gname{font-size:16px;font-weight:600;color:var(--blue);background:none;border:0;padding:0}
+.gname:hover{text-decoration:underline}
+.gt p{margin:4px 0 8px;color:var(--mut)}
+.gmeta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mut);font-size:12px}
+.gmeta span{display:inline-flex;align-items:center;gap:5px}
+.gmeta i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.gmeta .bst{color:var(--ink);font-weight:600}
+.empty{padding:24px 16px;color:var(--mut);text-align:center}
+.right{padding:32px 24px 32px 0}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);margin-bottom:16px}
+.panel h3{font-size:14px;margin-bottom:12px}
+.dboard{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;width:100%;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:none}
+.dboard span{position:relative;display:grid;place-items:center}.dboard .l{background:#e6ebff}.dboard .d{background:#7b90ea}.dboard .lm{box-shadow:inset 0 0 0 100px rgba(255,210,63,.55)}
+.dboard svg{width:88%;height:88%;filter:drop-shadow(0 1px 0 rgba(11,14,36,.25))}
+.panel figcaption{color:var(--mut);font-size:12px;margin:10px 0 12px}
+.panel .play{width:100%}
+.log{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.log li{position:relative;padding:0 0 14px 12px}.log li::before{content:'';position:absolute;left:-20px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--line);box-shadow:0 0 0 3px var(--bg)}
+.log li:first-child::before{background:var(--green)}
+.log small{display:block;color:var(--mut);font-size:12px}
+.log span{color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;padding:24px 16px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+@media(max-width:1180px){.dash{grid-template-columns:260px minmax(0,1fr)}.right{grid-column:2;padding:0 clamp(16px,4vw,48px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:900px;width:100%;justify-self:center}.panel{margin:0}}
+@media(max-width:820px){.dash{grid-template-columns:minmax(0,1fr)}.side{display:none}.right{grid-column:1}.thumb{width:64px}.grow{gap:12px;padding:14px 12px}.grow .play{display:none}}
 </style>
-<main class="w">
- <div class="shelfhead"><h2>The games shelf</h2><div id="cats"></div></div>
- <div class="shelf" id="grid"></div>
-</main>
-<footer><div class="w"><span>No ads, no trackers, no accounts. Best scores stay in this browser.</span><span id="ver">Version 1.01</span></div></footer>
+<div id="home">
+<div class="dash">
+ <aside class="side">
+  <a class="nav on" href="#"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 7.5L8 3l5.5 4.5V13a.5.5 0 0 1-.5.5h-3.2V10H6.2v3.5H3a.5.5 0 0 1-.5-.5z"/></svg>Home</a>
+  <h3 class="sh">Your games</h3>
+  <ul id="side"></ul>
+ </aside>
+ <main class="feed">
+  <h1 class="greet"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="11" r="2" fill="currentColor"/><circle cx="21" cy="21" r="2" fill="currentColor"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg><span id="hi">Good evening!</span></h1>
+  <div class="ask">
+   <label><input id="q" type="search" placeholder="What do you want to play? Try chess, cards or puzzle" aria-label="Find a game" autocomplete="off"></label>
+   <div class="askbar"><div id="cats"></div><button class="btn" id="rand"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><circle cx="5.5" cy="5.5" r=".6" fill="currentColor"/><circle cx="10.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="8" cy="8" r=".6" fill="currentColor"/></svg>Pick for me</button></div>
+  </div>
+  <div class="sec"><h2>Games</h2><span id="count"></span></div>
+  <div class="list" id="grid"></div>
+ </main>
+ <aside class="right">
+  <figure class="panel" style="margin:0 0 16px"><h3>Featured: Chess</h3><button class="dboard" data-go="chess" aria-label="Play chess"></button><figcaption>Replaying Paul Morphy’s Opera Game, Paris 1858</figcaption><button class="play" data-go="chess">Play chess</button></figure>
+  <section class="panel"><h3>Latest from the changelog</h3><ol class="log">
+   <li><small>Today · Version 1.02</small><span>A GitHub-style look: sidebar, game list and repository-style game pages</span></li>
+   <li><small>Today · Version 1.01</small><span>Games shelf, live chessboard and a new game toolbar</span></li>
+   <li><small>Today · Version 1.0</small><span>Six tabletop games, Elo-based chess and version numbers</span></li>
+  </ol></section>
+ </aside>
+</div>
+</div>
 
 <style>
-#view{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:5;display:flex;flex-direction:column}
-#view[hidden]{display:none}#view>.w{width:100%}
-.tool{position:sticky;top:0;z-index:30;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--deep)}
-.toolin{display:flex;gap:8px;align-items:center;padding-block:10px;flex-wrap:wrap}
-.ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:46px;height:46px;padding:0 12px;border-radius:13px;border:0;background:rgba(255,255,255,.14);color:#fff;font:600 17px Fredoka,sans-serif;transition:background .15s}
-.ib:hover{background:rgba(255,255,255,.26)}.ib svg{flex:none}.ib[hidden]{display:none}
-#vt{font-size:clamp(22px,3vw,30px);margin:0 auto 0 8px}
-.pills{display:flex;gap:6px}
-.pill{background:rgba(0,0,0,.18);border-radius:12px;padding:4px 12px;font-weight:800;font-size:13px;line-height:1.1;text-align:center}
-.pill b{display:block;font:600 21px Fredoka,sans-serif;color:var(--sun)}
-#mute .s1,#mute.off .s0,#pause .p1,#pause.on .p0{display:none}#mute.off .s1,#pause.on .p1{display:block}
-.table{flex:1;background:radial-gradient(ellipse 80% 70% at 50% 0,var(--tbl1),var(--tbl2));padding-block:26px 34px}
+#view[hidden],#home[hidden]{display:none}
+.rhead{background:var(--hdr);border-bottom:1px solid var(--line)}
+.rw{max-width:1280px;margin:auto;padding:0 clamp(16px,3vw,32px)}
+.rtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0 4px}
+.rtop .thumb{width:40px}
+#vt{font-size:20px}
+.ract{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctr{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-weight:500;min-height:36px}
+.ctr span{display:flex;align-items:center;padding:0 10px;background:var(--btn)}
+.ctr b{display:flex;align-items:center;padding:0 10px;border-left:1px solid var(--line);font-weight:600;min-width:34px;justify-content:center}
+.tabs{display:flex;gap:8px;overflow-x:auto}
+.tab{display:flex;align-items:center;gap:8px;padding:12px 8px;border:0;background:none;color:var(--ink);font:500 14px var(--font);border-bottom:2px solid transparent;white-space:nowrap}
+.tab:hover{border-bottom-color:var(--line)}.tab.on{border-bottom-color:var(--pink);font-weight:600}
+.rbody{max-width:1280px;margin:auto;padding:24px clamp(16px,3vw,32px) 56px}
+.boardp{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:24px 12px}
 #stage{position:relative;margin:0 auto;width:fit-content;max-width:100%;user-select:none;-webkit-user-select:none}
-#stage canvas{display:block;max-width:100%;height:auto;border-radius:16px}
-.how{max-width:640px;margin:0 auto 34px;background:var(--card);border-radius:16px;border:2px solid var(--line)}
-.how summary{cursor:pointer;padding:14px 18px;font:600 19px Fredoka,sans-serif;list-style:none;display:flex;justify-content:space-between;align-items:center}
-.how summary::-webkit-details-marker{display:none}.how summary::after{content:'+';font-size:26px;color:var(--blue);transition:transform .2s}.how[open] summary::after{transform:rotate(45deg)}
-.how p{margin:0;padding:0 18px 18px;color:var(--mut)}
-.ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:rgba(13,16,48,.8);color:#fff;border-radius:16px;padding:16px;z-index:20;animation:ovin .25s ease-out}
-.ov h3{font-size:clamp(30px,6vw,44px)}.ov p{margin:0 0 8px;font-weight:800;opacity:.9}
-.ov div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.ov .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
-@keyframes ovin{from{opacity:0;transform:scale(.96)}}
-#pad{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;touch-action:none;margin-top:12px}
-#pad button{width:62px;height:56px;border-radius:14px;border:0;background:var(--blue);color:#fff;font:600 20px Fredoka,sans-serif;box-shadow:0 4px 0 var(--deep)}
+#stage canvas{display:block;max-width:100%;height:auto;border-radius:6px}
+.readme{border:1px solid var(--line);border-radius:6px;margin-top:16px;scroll-margin-top:80px}
+.rmh{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font-weight:600}
+.readme p{margin:0;padding:20px 24px;font-size:16px;line-height:1.6;max-width:72ch}
+.ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:light-dark(#ffffffe6,#010409e6);color:var(--ink);border-radius:6px;padding:16px;z-index:20;animation:ovin .2s ease-out}
+.ov h3{font-size:clamp(24px,5vw,32px)}.ov p{margin:0 0 8px;color:var(--mut)}
+.ov div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@keyframes ovin{from{opacity:0;transform:scale(.98)}}
+#pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;touch-action:none;margin-top:12px}
+#pad button{width:60px;height:52px;border-radius:6px;border:1px solid var(--line);background:var(--btn);font:600 18px var(--font)}
 @media(pointer:fine){#pad{display:none}}
-@media(max-width:560px){.ib span{display:none}.pill{padding:3px 9px}}
+@media(max-width:640px){.btn .t{display:none}.ract{margin-left:0;width:100%}}
 </style>
-<section id="view" hidden>
- <div class="tool"><div class="w toolin">
-  <button id="back" class="ib" aria-label="Back to all games"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Games</span></button>
-  <h2 id="vt"></h2>
-  <div class="pills"><span class="pill">Score<b id="sc">0</b></span><span class="pill">Best<b id="bs">0</b></span></div>
-  <button id="pause" class="ib" hidden aria-label="Pause"><svg class="p0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg><svg class="p1" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
-  <button id="mute" class="ib" aria-label="Turn sound off"><svg class="s0" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="s1" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <button id="re" class="ib" aria-label="Restart"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Restart</span></button>
+<div id="view" hidden>
+ <div class="rhead"><div class="rw">
+  <div class="rtop"><span class="thumb" id="vthumb"></span><h2 id="vt"></h2><span class="lbl" id="vcat"></span>
+   <div class="ract">
+    <button id="back" class="btn" aria-label="Back to all games"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg><span class="t">All games</span></button>
+    <span class="ctr"><span>Score</span><b id="sc">0</b></span><span class="ctr"><span>Best</span><b id="bs">0</b></span>
+    <button id="pause" class="btn" hidden aria-label="Pause"><svg class="p0 ico" width="16" height="16" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9" stroke-width="2.2"/></svg><svg class="p1 ico" width="16" height="16" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
+    <button id="re" class="btn" aria-label="Restart"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.6"/><path d="M3.5 2v3h3"/></svg><span class="t">Restart</span></button>
+   </div></div>
+  <nav class="tabs" aria-label="Game page"><button class="tab on" id="tplay"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></svg>Play</button><button class="tab" id="thow"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><path d="M2 3.5h4a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5h-4a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>How to play</button></nav>
  </div></div>
- <div class="table"><div class="w"><div id="stage"></div><div id="pad"></div></div></div>
- <div class="w"><details class="how"><summary>How to play</summary><p id="help"></p></details></div>
-</section>
+ <div class="rbody">
+  <div class="boardp"><div id="stage"></div><div id="pad"></div></div>
+  <section class="readme" id="readme"><div class="rmh"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><path d="M2 3.5h4a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5h-4a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>How to play</div><p id="help"></p></section>
+ </div>
+</div>
+<footer><span>Playbox: no ads, no trackers, no accounts. Best scores stay in this browser.</span><span id="ver">Version 1.02</span></footer>
 
-<script src="js/core.js?v=1.01"></script>
-<script src="js/chess.js?v=1.01"></script>
-<script src="js/memory.js?v=1.01"></script>
-<script src="js/ttt.js?v=1.01"></script>
-<script src="js/solitaire.js?v=1.01"></script>
-<script src="js/connect4.js?v=1.01"></script>
-<script src="js/sudoku.js?v=1.01"></script>
-<script src="js/app.js?v=1.01"></script>
+<script src="js/core.js?v=1.02"></script>
+<script src="js/chess.js?v=1.02"></script>
+<script src="js/memory.js?v=1.02"></script>
+<script src="js/ttt.js?v=1.02"></script>
+<script src="js/solitaire.js?v=1.02"></script>
+<script src="js/connect4.js?v=1.02"></script>
+<script src="js/sudoku.js?v=1.02"></script>
+<script src="js/app.js?v=1.02"></script>
 </body></html>

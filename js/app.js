@@ -5,13 +5,21 @@ let cat='All',cur=null;const cats=['All','Board','Cards','Puzzle'];
 const best=id=>+PB.store.get(id,0)||0;
 const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 
-function draw(){const q=$('#q').value.trim().toLowerCase(),last=PB.store.get('last','');
+const DOT={Board:'#4493f8',Cards:'#2ea043',Puzzle:'#d29922'};
+const recent=()=>{const r=PB.store.get('recent',[]);return Array.isArray(r)?r.filter(id=>G[id]):[]};
+function draw(){const q=$('#q').value.trim().toLowerCase(),rc=recent(),last=rc[0];
  $('#cats').innerHTML=cats.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c==cat}">${c}</button>`).join('');
  const list=ids.filter(id=>(cat=='All'||G[id].cat==cat)&&(G[id].name+' '+G[id].blurb+' '+G[id].cat).toLowerCase().includes(q));
- $('#grid').innerHTML=list.map(id=>{const[edge,pl]=BOX[id]||['#1b3bd1',''],b=best(id);
-  return `<div class="slot"><button class="box" data-go="${id}" style="--edge:${edge}" aria-label="Play ${G[id].name}">${id==last?'<span class="last">Last played</span>':''}<svg viewBox="0 0 160 100" aria-hidden="true">${G[id].art}</svg><span class="band">${G[id].name}<span class="go">Play</span></span></button>
-  <div class="ledge"></div><div class="info"><p>${G[id].blurb}</p><div class="meta"><span>${pl}</span><span>${G[id].cat}</span>${b?`<span class="bst">Best ${b}</span>`:''}</div></div></div>`}).join('')
-  ||`<p class="empty">No game called “${esc(q)}” yet. Try chess, cards or puzzle.</p>`}
+ $('#count').textContent=`${list.length} of ${ids.length}`;
+ $('#grid').innerHTML=list.map(id=>{const pl=(BOX[id]||[])[1]||'',b=best(id);
+  return `<div class="grow"><button class="thumb" data-go="${id}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 160 100">${G[id].art}</svg></button>
+  <div class="gt"><button class="gname" data-go="${id}">${G[id].name}</button><p>${G[id].blurb}</p>
+  <div class="gmeta"><span><i style="background:${DOT[G[id].cat]}"></i>${G[id].cat}</span><span><svg class="ico" width="14" height="14" viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 13.5a4.5 4.5 0 0 1 9 0M11 3.5a2.5 2.5 0 0 1 0 4.5M12.5 13.5a4.5 4.5 0 0 0-2-3.7"/></svg>${pl}</span>${b?`<span class="bst"><svg class="ico" width="14" height="14" viewBox="0 0 16 16"><path d="M4.5 2.5h7v3a3.5 3.5 0 0 1-7 0zM4.5 3.5H2.5a2 2 0 0 0 2 3M11.5 3.5h2a2 2 0 0 1-2 3M8 9v3M5.5 13.5h5"/></svg>Best ${b}</span>`:''}${id==last?'<span>Last played</span>':''}</div></div>
+  <button class="play" data-go="${id}">Play</button></div>`}).join('')
+  ||`<p class="empty">No game called “${esc(q)}”. Try chess, cards or puzzle.</p>`;
+ const order=[...rc,...ids.filter(id=>!rc.includes(id))];
+ $('#side').innerHTML=order.map(id=>`<li><a href="#${id}"><svg viewBox="40 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${G[id].art}</svg>${G[id].name}${best(id)?`<small>${best(id)}</small>`:''}</a></li>`).join('');
+ const h=new Date().getHours();$('#hi').textContent=h<12?'Good morning!':h<18?'Good afternoon!':'Good evening!'}
 
 // Hero: replay Morphy's Opera Game on a live board, then start again.
 {const K=PB.chessKit,el=$('.dboard');
@@ -36,9 +44,16 @@ $('#q').addEventListener('input',draw);
 $('#rand').onclick=()=>{location.hash=ids[Math.random()*ids.length|0]};
 $('#back').onclick=()=>{location.hash=''};
 $('#re').onclick=()=>cur&&PB.run(cur);
-addEventListener('keydown',e=>{if(e.key=='Escape'&&cur&&!document.querySelector('.prom'))location.hash=''});
+const findGame=()=>{if(cur)location.hash='';setTimeout(()=>$('#q').focus(),0)};
+$('#findbtn').onclick=findGame;
+$('#thow').onclick=()=>{$('#readme').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('#tplay').onclick=()=>{scrollTo({top:0,behavior:'smooth'})};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&cur&&!document.querySelector('.prom'))location.hash='';
+ if(e.key=='/'&&!e.target.closest('input,textarea')){e.preventDefault();findGame()}});
 const route=()=>{const id=decodeURIComponent(location.hash.slice(1));
- if(G[id]){cur=id;PB.store.set('last',id);$('#view').hidden=false;document.body.style.overflow='hidden';$('#vt').textContent=G[id].name;$('#help').textContent=G[id].help;$('.how').open=false;PB.run(id);$('#view').scrollTop=0}
- else{PB.stop();cur=null;$('#view').hidden=true;document.body.style.overflow='';draw()}};
+ if(G[id]){cur=id;PB.store.set('recent',[id,...recent().filter(x=>x!=id)].slice(0,6));$('#home').hidden=true;$('#view').hidden=false;
+  $('#vt').textContent=G[id].name;$('#vcat').textContent=G[id].cat;$('#vthumb').innerHTML=`<svg viewBox="0 0 160 100" aria-hidden="true">${G[id].art}</svg>`;
+  $('#crumbs').innerHTML=`<span class="crumb">Playbox / <b>${G[id].name}</b></span>`;$('#help').textContent=G[id].help;document.title=G[id].name+' · Playbox';PB.run(id);scrollTo(0,0)}
+ else{PB.stop();cur=null;$('#view').hidden=true;$('#home').hidden=false;$('#crumbs').innerHTML='<span class="crumb"><b>Playbox</b></span>';document.title='Playbox';draw()}};
 addEventListener('hashchange',route);route();
 }

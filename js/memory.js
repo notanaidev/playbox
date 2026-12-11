@@ -24,7 +24,7 @@ PB.css(`.memw{display:grid;gap:12px;justify-items:center}
 .mc.ok .bk{border-color:#7ee081;animation:mok .5s ease}.mc.ok{opacity:.75}
 .mc.no .in{animation:mno .4s ease}
 @keyframes mok{40%{transform:rotateY(180deg) scale(1.1)}}@keyframes mno{0%,100%{transform:rotateY(180deg)}25%{transform:rotateY(180deg) translateX(-6px)}75%{transform:rotateY(180deg) translateX(6px)}}
-.mstat{display:flex;gap:18px;font-weight:800;color:var(--mut)}.mstat b{font:600 22px Fredoka,sans-serif;color:var(--ink)}`);
+.mstat{display:flex;gap:18px;font-weight:800;color:var(--mut)}.mstat b{font:600 22px var(--font);color:var(--ink)}`);
 const MODES=[['Easy',4,3],['Normal',4,4],['Hard',6,4]];
 PB.G.memory={name:'Memory',cat:'Puzzle',blurb:'Flip cards and find every matching pair.',help:'Turn over two cards at a time. Matching pairs stay up. Fewer moves and less time mean a bigger score.',
 art:`<rect width="160" height="100" fill="#2e5bff"/>${[0,1,2,3,4,5,6,7].map(i=>{const x=22+(i%4)*30,y=12+(i/4|0)*40,up=[1,4,6].includes(i),ic=IC[i==4?2:3];return `<rect x="${x}" y="${y+2}" width="26" height="34" rx="5" fill="#1b3bd1"/><rect x="${x}" y="${y}" width="26" height="34" rx="5" fill="${up?'#fff':'#5c7cff'}" stroke="#fff" stroke-width="1.5"/>`+(up?`<g transform="translate(${x+4},${y+8}) scale(.75)" fill="${ic[0]}">${ic[1]}</g>`:`<rect x="${x+9}" y="${y+13}" width="8" height="8" rx="2" fill="#ffd23f" transform="rotate(45 ${x+13} ${y+17})"/>`)}).join('')}`,

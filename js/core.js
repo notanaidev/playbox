@@ -52,7 +52,7 @@ const FX=()=>{let ps=[],ts=[],sh=0,fl=0,flc='#fff';return{
  step(dt,grav=380){for(const p of ps){p.vy+=grav*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;p.r+=dt*8}ps=ps.filter(p=>p.l>0);for(const t of ts){t.y-=36*dt;t.l-=dt*.9}ts=ts.filter(t=>t.l>0);sh*=Math.pow(.002,dt);fl=Math.max(0,fl-dt*2.5)},
  pre(g){if(sh>.4)g.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh)},
  draw(g,W,H){for(const p of ps){g.globalAlpha=Math.max(0,p.l/p.m);g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillRect(-p.z/2,-p.z/2,p.z,p.z);g.restore()}
-  g.globalAlpha=1;g.textAlign='center';g.textBaseline='alphabetic';for(const t of ts){const k=Math.min(1,t.l*2.5),sc=1+(1-Math.min(1,(1-t.l)*6))*.4;g.globalAlpha=k;g.font=`700 ${t.size*sc|0}px Fredoka,sans-serif`;g.lineWidth=5;g.lineJoin='round';g.strokeStyle='rgba(10,14,40,.6)';g.strokeText(t.s,t.x,t.y);g.fillStyle=t.c;g.fillText(t.s,t.x,t.y)}
+  g.globalAlpha=1;g.textAlign='center';g.textBaseline='alphabetic';for(const t of ts){const k=Math.min(1,t.l*2.5),sc=1+(1-Math.min(1,(1-t.l)*6))*.4;g.globalAlpha=k;g.font=`700 ${t.size*sc|0}px "Mona Sans",sans-serif`;g.lineWidth=5;g.lineJoin='round';g.strokeStyle='rgba(10,14,40,.6)';g.strokeText(t.s,t.x,t.y);g.fillStyle=t.c;g.fillText(t.s,t.x,t.y)}
   if(fl>0&&W){g.globalAlpha=fl;g.fillStyle=flc;g.fillRect(-20,-20,W+40,H+40)}g.globalAlpha=1}}};
 
 const stage=$('#stage'),padBox=$('#pad'),scEl=$('#sc'),bsEl=$('#bs'),pauseBtn=$('#pause'),muteBtn=$('#mute');

@@ -14,9 +14,9 @@ function make(clues){const full=solve(Array(81).fill(0),1,true).sol,p=full.slice
 return{solve,make,BOX};
 /*END*/})();
 PB.css(`.sdw{display:grid;gap:12px;justify-items:center}
-.sdbar{display:flex;gap:16px;font-weight:800;color:var(--mut);flex-wrap:wrap;justify-content:center}.sdbar b{font:600 20px Fredoka,sans-serif;color:var(--ink)}
+.sdbar{display:flex;gap:16px;font-weight:800;color:var(--mut);flex-wrap:wrap;justify-content:center}.sdbar b{font:600 20px var(--font);color:var(--ink)}
 .sd{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:min(500px,94vw);aspect-ratio:1;background:#1b2470;border:3px solid #1b2470;border-radius:12px;overflow:hidden;gap:1px;box-shadow:0 8px 0 #121856}
-.sd button{border:0;padding:0;background:light-dark(#fff,#1d2350);color:var(--ink);font:600 clamp(18px,5vw,28px) Fredoka,sans-serif;position:relative;display:grid;place-items:center}
+.sd button{border:0;padding:0;background:light-dark(#fff,#1d2350);color:var(--ink);font:600 clamp(18px,5vw,28px) var(--font);position:relative;display:grid;place-items:center}
 .sd button:nth-child(9n+3),.sd button:nth-child(9n+6){margin-right:2px}.sd .rb{margin-bottom:2px}
 .sd .giv{color:var(--ink)}.sd .usr{color:#2e5bff}.sd .bad{color:#e11d48;background:light-dark(#ffe4ea,#4a1f33)}
 .sd .peer{background:light-dark(#eef1ff,#252c66)}.sd .same{background:light-dark(#d7defd,#323b85)}.sd .sel{background:light-dark(#ffe57a,#6b5a12)!important}
@@ -24,11 +24,11 @@ PB.css(`.sdw{display:grid;gap:12px;justify-items:center}
 .sd .pop{animation:sdp .25s ease}@keyframes sdp{50%{transform:scale(1.25)}}
 .sd .glow{animation:sdg .6s ease}@keyframes sdg{50%{background:#7ee081}}
 .sdpad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;width:min(500px,94vw)}
-.sdpad button{border:0;border-radius:12px;background:var(--card);box-shadow:0 3px 0 var(--line);font:600 clamp(20px,5vw,28px) Fredoka,sans-serif;color:var(--ink);padding:6px 0;line-height:1}
+.sdpad button{border:0;border-radius:12px;background:var(--card);box-shadow:0 3px 0 var(--line);font:600 clamp(20px,5vw,28px) var(--font);color:var(--ink);padding:6px 0;line-height:1}
 .sdpad button small{display:block;font:700 11px Nunito,sans-serif;color:var(--mut)}.sdpad button[disabled]{opacity:.3}`);
 const LV=[['Easy',38,300],['Medium',30,600],['Hard',25,1000]];
 PB.G.sudoku={name:'Sudoku',cat:'Puzzle',blurb:'Fill the grid so every row, column and box has 1 to 9.',help:'Pick a square, then a number (or type 1 to 9; arrows move). Notes mode pencils in small candidates. Three mistakes and the puzzle is over. Every puzzle has exactly one solution.',
-art:`<rect width="160" height="100" fill="#fff"/><g transform="translate(35,5)">${[...Array(81)].map((_,i)=>{const r=i/9|0,c=i%9,v='53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79'[i];return v!='.'?`<text x="${c*10+5}" y="${r*10+8}" font-family="Fredoka,sans-serif" font-weight="600" font-size="8" text-anchor="middle" fill="${i%7==3?'#2e5bff':'#11152e'}">${v}</text>`:''}).join('')}<rect x="30" y="40" width="10" height="10" fill="#ffd23f" opacity=".6"/><path d="M0 0h90v90H0zM30 0v90M60 0v90M0 30h90M0 60h90" fill="none" stroke="#1b2470" stroke-width="1.6"/><path d="M10 0v90M20 0v90M40 0v90M50 0v90M70 0v90M80 0v90M0 10h90M0 20h90M0 40h90M0 50h90M0 70h90M0 80h90" stroke="#1b2470" stroke-width=".4"/></g>`,
+art:`<rect width="160" height="100" fill="#fff"/><g transform="translate(35,5)">${[...Array(81)].map((_,i)=>{const r=i/9|0,c=i%9,v='53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79'[i];return v!='.'?`<text x="${c*10+5}" y="${r*10+8}" font-family="var(--font)" font-weight="600" font-size="8" text-anchor="middle" fill="${i%7==3?'#2e5bff':'#11152e'}">${v}</text>`:''}).join('')}<rect x="30" y="40" width="10" height="10" fill="#ffd23f" opacity=".6"/><path d="M0 0h90v90H0zM30 0v90M60 0v90M0 30h90M0 60h90" fill="none" stroke="#1b2470" stroke-width="1.6"/><path d="M10 0v90M20 0v90M40 0v90M50 0v90M70 0v90M80 0v90M0 10h90M0 20h90M0 40h90M0 50h90M0 70h90M0 80h90" stroke="#1b2470" stroke-width=".4"/></g>`,
 start(h){
  const li=+h.store.get('sd-lv',0),{puzzle,sol}=SD.make(LV[li][1]);
  let v=puzzle.slice(),notes=Array.from({length:81},()=>new Set()),sel=-1,noteMode=0,mist=0,undo=[],t0=performance.now(),secs=0,done=0;

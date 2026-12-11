@@ -2,18 +2,18 @@
 const SU=['♠︎','♥︎','♦︎','♣︎'],SN=['spades','hearts','diamonds','clubs'],RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],RN=['','ace','2','3','4','5','6','7','8','9','10','jack','queen','king'];
 const red=s=>s==1||s==2;
 PB.css(`.solw{display:grid;gap:10px;width:min(800px,96vw)}
-.solbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.solbar span{font-weight:800;color:var(--mut);margin-right:6px}.solbar b{font:600 20px Fredoka,sans-serif;color:var(--ink)}
+.solbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.solbar span{font-weight:800;color:var(--mut);margin-right:6px}.solbar b{font:600 20px var(--font);color:var(--ink)}
 .solb{position:relative;width:100%;background:#1f7a4d radial-gradient(ellipse at 50% 0,#2a9a62,#1a6a42 70%);border-radius:18px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12),0 8px 0 #134e30;touch-action:none;overflow:hidden}
-.solb .slot{position:absolute;border-radius:calc(var(--cw)*.09);border:2px dashed rgba(255,255,255,.3);display:grid;place-items:center;color:rgba(255,255,255,.35);font:600 calc(var(--cw)*.34) Fredoka,sans-serif}
+.solb .slot{position:absolute;border-radius:calc(var(--cw)*.09);border:2px dashed rgba(255,255,255,.3);display:grid;place-items:center;color:rgba(255,255,255,.35);font:600 calc(var(--cw)*.34) var(--font)}
 .solb .card{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.4);border-radius:calc(var(--cw)*.09);transition:transform .22s cubic-bezier(.25,.8,.3,1);cursor:pointer;will-change:transform}
 .solb .card.drag{transition:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
 .solb .card .fa,.solb .card .ba{position:absolute;inset:0;border-radius:inherit;box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .solb .card .fa{background:#fff;color:#11152e;display:none;overflow:hidden}.solb .card.up .fa{display:block}.solb .card.up .ba{display:none}
 .solb .card.red .fa{color:#e11d48}
 .solb .card .ba{background:repeating-linear-gradient(45deg,#2e5bff 0 5px,#3d68ff 5px 10px);border:3px solid #fff}
-.solb .card .tl{position:absolute;left:7%;top:4%;font:700 calc(var(--cw)*.24) Fredoka,sans-serif;line-height:.95;text-align:center}
+.solb .card .tl{position:absolute;left:7%;top:4%;font:700 calc(var(--cw)*.24) var(--font);line-height:.95;text-align:center}
 .solb .card .tl i{display:block;font-style:normal;font-size:.8em}
-.solb .card .md{position:absolute;right:8%;bottom:6%;font:600 calc(var(--cw)*.5) Fredoka,sans-serif;line-height:1}
+.solb .card .md{position:absolute;right:8%;bottom:6%;font:600 calc(var(--cw)*.5) var(--font);line-height:1}
 .solb .card .fc{position:absolute;right:8%;bottom:5%;width:52%;height:58%;border-radius:8%;background:currentColor;opacity:.12}
 .solb .card .fc+.md{right:15%;bottom:12%;font-size:calc(var(--cw)*.42)}
 .solb .card.shake{animation:sshk .3s}@keyframes sshk{25%{margin-left:-5px}75%{margin-left:5px}}

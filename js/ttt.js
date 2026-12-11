@@ -1,6 +1,6 @@
 PB.css(`.tw{display:grid;gap:12px;justify-items:center}
 .tsb{display:flex;gap:10px}.tsb div{background:var(--card);border-radius:14px;padding:8px 16px;text-align:center;font-weight:800;color:var(--mut);min-width:84px;box-shadow:0 3px 0 var(--line)}
-.tsb b{display:block;font:600 28px Fredoka,sans-serif;color:var(--ink)}.tsb .on{outline:3px solid var(--pink)}
+.tsb b{display:block;font:600 28px var(--font);color:var(--ink)}.tsb .on{outline:3px solid var(--pink)}
 .ttt{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(380px,88vw);padding:10px;background:#1b2470;border-radius:20px;box-shadow:0 8px 0 #121856}
 .ttt button{aspect-ratio:1;border:0;border-radius:14px;background:#26307f;padding:14%;transition:background .15s}
 .ttt button:not([disabled]):hover{background:#2f3a96}.ttt button[disabled]{cursor:default}
@@ -9,7 +9,7 @@ PB.css(`.tw{display:grid;gap:12px;justify-items:center}
 @keyframes tdraw{to{stroke-dashoffset:0}}
 .ttt .win{background:#3a47b8;animation:twin .6s ease .2s}@keyframes twin{50%{transform:scale(1.08)}}
 .tline{position:absolute;inset:10px;pointer-events:none;width:calc(100% - 20px);height:calc(100% - 20px)}
-#tmsg{font:600 24px Fredoka,sans-serif;margin:0;min-height:1.2em}`);
+#tmsg{font:600 24px var(--font);margin:0;min-height:1.2em}`);
 PB.G.ttt={name:'Tic-tac-toe',cat:'Board',blurb:'Three in a row against a sharp computer, or a friend.',help:'Get three in a row. Starting player swaps each round. Against the computer, score is your win streak; a loss resets it.',
 art:`<rect width="160" height="100" fill="#ff4f8b"/><path d="M68 12v76M92 12v76M44 37h72M44 63h72" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M48 16l14 14M62 16L48 30M98 68l14 14M112 68l-14 14" stroke="#11152e" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="50" r="8" fill="none" stroke="#ffd23f" stroke-width="5"/><circle cx="105" cy="24" r="8" fill="none" stroke="#ffd23f" stroke-width="5"/>`,
 start(h){

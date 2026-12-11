@@ -33,7 +33,7 @@ start(h){
  const w=document.createElement('div');w.className='c4w';
  w.innerHTML=`<div class="row" style="margin:0">${[['easy','Easy computer'],['hard','Hard computer'],['2p','Two players']].map(([v,l])=>`<button class="chip" data-m="${v}" aria-pressed="${v==mode}">${l}</button>`).join('')}</div>
  <div class="tsb"><div>${mode=='2p'?'Pink':'You'}<b>0</b></div><div>Draws<b>0</b></div><div>${mode=='2p'?'Yellow':'Computer'}<b>0</b></div></div>
- <div class="c4top">${'<span></span>'.repeat(7)}</div><div class="c4">${'<button></button>'.repeat(42)}</div><p class="tmsg" aria-live="polite" style="font:600 24px Fredoka,sans-serif;margin:0;min-height:1.2em"></p><button class="play" hidden>Next round</button>`;
+ <div class="c4top">${'<span></span>'.repeat(7)}</div><div class="c4">${'<button></button>'.repeat(42)}</div><p class="tmsg" aria-live="polite" style="font:600 24px var(--font);margin:0;min-height:1.2em"></p><button class="play" hidden>Next round</button>`;
  h.stage.append(w);
  const cells=[...w.querySelectorAll('.c4 button')],tops=[...w.querySelectorAll('.c4top span')],msg=w.querySelector('.tmsg'),nx=w.querySelector('.play'),sb=w.querySelectorAll('.tsb div');
  cells.forEach((c,i)=>{c.dataset.c=i%7;c.setAttribute('aria-label',`Column ${i%7+1}`)});

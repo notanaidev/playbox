@@ -34,3 +34,7 @@ PB.G.mygame = {
 ```
 
 then add a `<script src="js/mygame.js"></script>` tag before `js/app.js` in `index.html`.
+
+## Credits
+
+Chess pieces by Uray M. János (2013–2018), based on the Wikimedia Commons chess set, licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).

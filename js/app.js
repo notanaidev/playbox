@@ -5,7 +5,7 @@ const NEW=new Set(['checkers','wordsearch','crossword']);
 // Flat, consistent icons: one colour field per game, one white glyph.
 const T=(x,y,t,sz=17,f='#fff')=>`<text x="${x}" y="${y}" fill="${f}" font-family="Geist,sans-serif" font-weight="600" font-size="${sz}" text-anchor="middle">${t}</text>`;
 const ICON={
- chess:['#3b5bdb',()=>`<g transform="translate(56 26) scale(.1)"><path d="${PB.chessKit.path('n')}" fill="#fff" fill-rule="evenodd"/></g>`],
+ chess:['#3b5bdb',()=>`<g transform="translate(55.8 24.7) scale(1.1)"><path d="${PB.chessKit.path()}" fill="#fff"/></g>`],
  checkers:['#c2410c',`<circle cx="88" cy="56" r="21" fill="#fff" opacity=".35"/><circle cx="76" cy="47" r="21" fill="#fff"/><circle cx="76" cy="47" r="13" fill="none" stroke="#c2410c" stroke-width="2.5"/>`],
  connect4:['#be185d',[...Array(12)].map((_,i)=>{const x=50+(i%4)*20,y=30+(i/4|0)*20,on=[5,6,8,9,10,11,3].includes(i);return on?`<circle cx="${x}" cy="${y}" r="7.5" fill="#fff"/>`:`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>`}).join('')],
  ttt:['#7c3aed',`<path d="M70 26v48M90 26v48M56 42h48M56 58h48" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path d="M57 29l9 9m0-9l-9 9M75 47l10 10m0-10L75 57" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="98" cy="66" r="5.5" fill="none" stroke="#fff" stroke-width="3.2"/>`],

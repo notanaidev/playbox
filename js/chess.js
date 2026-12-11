@@ -95,9 +95,18 @@ const SF=(()=>{let w,ready,cur=null,next=null;
    if(cur){cur.stale=true;w.postMessage('stop');next?.res(null);next=j}else start(j)})}}})();
 const NAME={};['pawn','knight','bishop','rook','queen','king'].forEach((n,i)=>{const c='pnbrqk'[i];NAME[c]='black '+n;NAME[c.toUpperCase()]='white '+n});
 
-PB.css(`.chs{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;justify-content:center;width:min(920px,94vw)}
-.cb{position:relative;width:min(560px,94vw,calc(100vh - 150px));min-width:280px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));border-radius:4px;overflow:hidden;touch-action:none;margin:0}
-.cb .q{position:relative;display:grid;place-items:center;border:0;padding:0;margin:0;cursor:pointer}
+PB.css(`.chs{display:grid;grid-template-columns:auto 320px;gap:20px;align-items:stretch;justify-content:center;width:min(940px,94vw)}
+@media(max-width:860px){.chs{grid-template-columns:minmax(0,auto);justify-items:center}.cside{width:min(560px,94vw)}.cmv{max-height:200px}}
+.ccol{display:grid;gap:8px;align-content:start}
+.cpl{display:flex;align-items:center;gap:10px;min-height:34px;padding:0 2px}
+.cpl i{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;flex:none}.cpl i svg{width:26px;height:26px}
+.cpl .pw{background:#eaedd0}.cpl .pb{background:#3a3f47}
+.cpl strong{font:600 15px var(--font)}.cpl small{color:var(--mut);font-size:13px;margin-left:6px;font-weight:500}
+.cpl .turn{width:8px;height:8px;border-radius:50%;background:var(--acc);margin-left:auto;flex:none}
+.ccap{display:flex;align-items:center;min-width:0;font-size:13px;font-weight:600;color:var(--mut)}
+.ccap svg{width:20px;height:20px;margin-right:-6px;flex:none}.ccap b{margin-left:10px;font-weight:600}
+.cb{position:relative;width:min(560px,94vw,calc(100vh - 230px));min-width:280px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));border-radius:4px;overflow:hidden;touch-action:none;margin:0}
+.cb.past{box-shadow:0 0 0 3px var(--acc)}.cb .q{position:relative;display:grid;place-items:center;border:0;padding:0;margin:0;cursor:pointer}
 .cb .l{background:#eaedd0}.cb .d{background:#749c53}
 .cb .last::before,.cb .sel::before{content:'';position:absolute;inset:0;background:rgba(255,210,63,.5)}.cb .sel::before{background:rgba(255,200,40,.8)}
 .cb .chk{background-image:radial-gradient(circle,#ff2e55 0,rgba(255,46,85,.65) 38%,transparent 72%)}
@@ -107,65 +116,82 @@ PB.css(`.chs{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;justify
 .cb .co{position:absolute;font:800 clamp(9px,1.6vw,12px) Nunito,sans-serif;z-index:1;pointer-events:none}.cb .cf{right:4px;bottom:1px}.cb .cr{left:4px;top:1px}
 .cb .l .co{color:#749c53}.cb .d .co{color:#eaedd0}.cb .lift svg{opacity:.3}
 .chs .ghost{position:fixed;pointer-events:none;z-index:60;transform:translate(-50%,-55%) scale(1.15);filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}.chs .ghost svg{width:100%;height:100%}
-.cside{flex:1 1 260px;max-width:340px;display:grid;gap:12px}
-.cpan{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 3px 0 var(--line)}
-.cpan h4{margin:0 0 6px;font:600 15px var(--font);color:var(--mut)}
-.cst{font:600 22px var(--font);margin-bottom:6px}
-.copts{display:flex;flex-wrap:wrap;gap:6px}.copts .chip{min-height:40px;padding:5px 13px;font-size:14px}
-.ccap{display:flex;flex-wrap:wrap;align-items:center;min-height:28px;font-size:14px;font-weight:800;color:var(--mut);gap:0}
-.ccap svg{width:24px;height:24px;margin-right:-7px}.ccap b{margin-left:12px;color:var(--ink)}
-.cmv{max-height:190px;overflow:auto;display:grid;grid-template-columns:2.4em 1fr 1fr;gap:2px 6px;font-weight:700;font-size:15px}
-.cmv span:nth-child(3n+1){color:var(--mut)}.cmv .cur{background:var(--sun);color:#11152e;border-radius:5px;padding:0 5px;justify-self:start}
+.cside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cpan{background:var(--card);border-radius:10px;padding:14px 16px}
+.cpan h4{margin:0 0 8px;font:500 13px var(--font);color:var(--mut)}
+.cgame{flex:1;display:flex;flex-direction:column;padding:0!important;overflow:hidden}
+.cst{font:600 16px var(--font);padding:14px 16px 4px;min-height:1.4em}.cview{padding:0 16px;font-size:13px;color:var(--mut);min-height:18px}
+.cmv{position:relative;flex:1 1 0;min-height:150px;overflow:auto;display:grid;grid-template-columns:2.6em 1fr 1fr;align-content:start;gap:2px 4px;margin:8px 0 0;padding:4px 10px 8px;border-top:1px solid var(--line);font-size:15px}
+.cmv span{color:var(--mut);padding:5px 0 5px 6px;font-variant-numeric:tabular-nums}
+.cmv button{all:unset;cursor:pointer;padding:5px 8px;border-radius:6px;font-weight:600;justify-self:start}.cmv button:hover{background:var(--btnh)}
+.cmv button:focus-visible{outline:2px solid var(--acc)}.cmv .cur{background:var(--acc);color:#fff}.cmv .none{grid-column:1/-1;padding:8px 6px;color:var(--mut)}
+.cnav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.cnav button{all:unset;cursor:pointer;display:grid;place-items:center;height:44px;color:var(--ink)}.cnav button+button{border-left:1px solid var(--line)}
+.cnav button:hover:not(:disabled){background:var(--btnh)}.cnav button:disabled{opacity:.3;cursor:default}.cnav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.cact{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;border-top:1px solid var(--line)}.cact .chip{justify-content:center;min-height:38px;font-size:14px;padding:0 6px;white-space:nowrap}
+.copts{display:flex;flex-wrap:wrap;gap:6px}.copts .chip{min-height:36px;padding:4px 12px;font-size:14px}
+
 .prom,.cban{position:absolute;z-index:30;color:#fff;text-align:center;display:grid;gap:12px;animation:ovin .25s ease-out}
 .prom{inset:0;background:rgba(10,14,40,.72);place-content:center;font:600 22px var(--font)}
 .prom div{display:flex;gap:8px}.prom button{width:clamp(56px,14vw,80px);aspect-ratio:1;border-radius:14px;border:0;background:#e6ebff;padding:4px}.prom svg{width:100%;height:100%}
 .cban{left:7%;right:7%;top:32%;background:rgba(10,14,40,.9);border-radius:18px;padding:20px}.cban h3{font-size:clamp(22px,4vw,30px)}.cban div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.cban .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
-.celo{display:flex;align-items:center;gap:8px}.celo label{font-weight:800;color:var(--mut)}.celo input{width:5.2em;font:600 20px var(--font);padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
-.erng{width:100%;margin:10px 0 2px;accent-color:#2e5bff;height:28px}.enote{margin:0;font-size:14px;color:var(--mut)}
+.celo{display:flex;align-items:center;gap:8px}.celo .chip{min-height:36px;width:36px;justify-content:center;padding:0}.celo label{font-weight:500;color:var(--mut)}.celo input{width:4.6em;font:600 17px var(--font);padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.erng{width:100%;margin:8px 0 2px;accent-color:var(--acc);height:24px}.enote{margin:0 0 4px;font-size:13px;color:var(--mut)}.cset h4+.copts{margin-bottom:12px}
 .think::after{content:'…';animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}`);
 
 PB.G.chess={name:'Chess',cat:'Board',blurb:'Take on the computer at any Elo from 100 to 3000, or a friend.',
-help:'Click a piece, or drag it, to see where it can go. Undo takes back your last move. Set the computer anywhere from 100 to 3000 Elo, in steps of 10. Beating it scores its Elo divided by 100, so a win at 1350 is worth 14 points.',
+help:'Click a piece, or drag it, to see where it can go. Missed a move? Tap any move in the list, or use the arrows (or ← → keys), to replay earlier positions. Undo takes back your last move. Set the computer anywhere from 100 to 3000 Elo, in steps of 10. Beating it scores its Elo divided by 100, so a win at 1350 is worth 14 points.',
 art:`<rect width="160" height="100" fill="#1b2470"/>${[...Array(40)].map((_,i)=>`<rect x="${(i%8)*20}" y="${(i/8|0)*20}" width="20" height="20" fill="${((i%8)+(i/8|0))%2?'#7b90ea':'#e6ebff'}"/>`).join('')}<rect y="66" width="160" height="34" fill="#1b2470" opacity=".25"/><g transform="translate(18,8) scale(1.85)">${inner('N')}</g><g transform="translate(76,4) scale(1.95)">${inner('k')}</g>`,
 start(h){
  const st=h.store,opt={mode:st.get('chess-mode','cpu'),elo:+st.get('chess-elo',1200),me:st.get('chess-me','w')};
- let s,hist,keys,sel=-1,flip=false,lastM=null,busy=0,token=0,over='',legalNow=[],drag=null,ghost=null,pts=0;
+ let s,hist,keys,sel=-1,flip=false,lastM=null,busy=0,token=0,over='',legalNow=[],drag=null,ghost=null,pts=0,view=null,seen=false;
  const root=document.createElement('div');root.className='chs';
- root.innerHTML=`<div class="cb" role="grid" aria-label="Chess board"></div><div class="cside">
- <div class="cpan"><div class="cst" aria-live="polite"></div><div class="ccap"></div><div class="ccap"></div></div>
- <div class="cpan"><h4>Opponent</h4><div class="copts" data-g="mode"><button class="chip" data-v="cpu">Computer</button><button class="chip" data-v="2p">Two players</button></div>
-  <div class="cpu"><h4 style="margin-top:12px">Computer strength</h4><div class="celo"><button class="chip" data-e="-10" aria-label="10 Elo lower">−</button><label><input type="number" min="100" max="3000" step="10" aria-label="Computer Elo"> Elo</label><button class="chip" data-e="10" aria-label="10 Elo higher">+</button></div><input class="erng" type="range" min="100" max="3000" step="10" aria-label="Computer Elo slider"><p class="enote"></p>
-  <h4 style="margin-top:12px">You play</h4><div class="copts" data-g="me"><button class="chip" data-v="w">White</button><button class="chip" data-v="b">Black</button></div></div></div>
- <div class="cpan"><h4>Moves</h4><div class="cmv"></div></div>
- <div class="copts"><button class="chip" data-a="undo">Undo</button><button class="chip" data-a="flip">Flip board</button><button class="chip" data-a="new">New game</button></div></div>`;
+ root.innerHTML=`<div class="ccol"><div class="cpl"></div><div class="cb" role="grid" aria-label="Chess board"></div><div class="cpl"></div></div><div class="cside">
+ <div class="cpan cgame"><div class="cst" aria-live="polite"></div><div class="cview"></div><div class="cmv" aria-label="Moves. Pick one to see that position"></div>
+  <div class="cnav"><button data-n="first" aria-label="First position"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 3h1.6v10H3zM13 3.6v8.8L6.4 8z"/></svg></button><button data-n="prev" aria-label="Previous move"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11 3.6v8.8L4.4 8z"/></svg></button><button data-n="next" aria-label="Next move"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.6v8.8L11.6 8z"/></svg></button><button data-n="last" aria-label="Latest position"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.4 3H13v10h-1.6zM3 3.6v8.8L9.6 8z"/></svg></button></div>
+  <div class="cact"><button class="chip" data-a="undo">Undo</button><button class="chip" data-a="flip">Flip</button><button class="chip" data-a="new">New game</button></div></div>
+ <div class="cpan cset"><div class="row"><div><h4>Opponent</h4><div class="copts" data-g="mode"><button class="chip" data-v="cpu">Computer</button><button class="chip" data-v="2p">Two players</button></div></div>
+  <div class="cpu"><h4>You play</h4><div class="copts" data-g="me"><button class="chip" data-v="w">White</button><button class="chip" data-v="b">Black</button></div></div></div>
+  <div class="cpu"><h4>Computer strength</h4><div class="celo"><button class="chip" data-e="-10" aria-label="10 Elo lower">−</button><label><input type="number" min="100" max="3000" step="10" aria-label="Computer Elo"> Elo</label><button class="chip" data-e="10" aria-label="10 Elo higher">+</button></div><input class="erng" type="range" min="100" max="3000" step="10" aria-label="Computer Elo slider"><p class="enote"></p></div></div></div>`;
  h.stage.append(root);
- const board=root.querySelector('.cb'),stEl=root.querySelector('.cst'),[capW,capB]=root.querySelectorAll('.ccap'),mvEl=root.querySelector('.cmv'),cpuBox=root.querySelector('.cpu');
+ const board=root.querySelector('.cb'),stEl=root.querySelector('.cst'),vwEl=root.querySelector('.cview'),[plTop,plBot]=root.querySelectorAll('.cpl'),mvEl=root.querySelector('.cmv'),cpuBox=root.querySelectorAll('.cpu'),navB=root.querySelectorAll('.cnav button');
  const human=()=>opt.mode=='2p'||s.t==opt.me;
- const syncOpts=()=>{root.querySelectorAll('[data-g]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(opt[g.dataset.g])==b.dataset.v)));cpuBox.hidden=opt.mode!='cpu'};
+ const syncOpts=()=>{root.querySelectorAll('[data-g]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(opt[g.dataset.g])==b.dataset.v)));cpuBox.forEach(b=>b.hidden=opt.mode!='cpu')};
 
- function newGame(){token++;busy=0;s=E.start();hist=[];keys=[E.key(s)];sel=-1;lastM=null;over='';flip=opt.mode=='cpu'&&opt.me=='b';syncOpts();render();if(!human())think()}
- function render(anim){legalNow=over?[]:E.legal(s);const tg=new Map();if(sel>=0)for(const m of legalNow)if(m.f==sel)tg.set(m.t,m);
-  const chk=E.inCheck(s)?s.b.indexOf(s.t=='w'?'K':'k'):-1,foc=document.activeElement?.closest?.('.cb [data-q]')?.dataset.q;let html='';
-  for(let di=0;di<64;di++){const q=flip?63-di:di,r=q>>3,c=q&7,p=s.b[q],cls=['q',(r+c)%2?'d':'l'];
-   if(lastM&&(q==lastM.f||q==lastM.t))cls.push('last');if(q==sel)cls.push('sel');if(q==chk)cls.push('chk');
+ function newGame(){token++;busy=0;view=null;seen=false;s=E.start();hist=[];keys=[E.key(s)];sel=-1;lastM=null;over='';flip=opt.mode=='cpu'&&opt.me=='b';syncOpts();render();if(!human())think()}
+ // view: null = live game, k = position after k plies (read-only replay of earlier moves).
+ const shown=()=>view==null?s:hist[view].s,shownLast=()=>view==null?lastM:view?hist[view-1].m:null;
+ function setView(k,anim){k=Math.max(0,Math.min(hist.length,k));const prev=view??hist.length;if(k==prev)return;
+  view=k>=hist.length?null:k;sel=-1;h.sfx.tap();render(anim&&k==prev+1?hist[k-1].m:null)}
+ function render(anim){legalNow=over?[]:E.legal(s);const tg=new Map(),S=shown(),lm=shownLast();board.classList.toggle('past',view!=null);
+  if(sel>=0&&view==null)for(const m of legalNow)if(m.f==sel)tg.set(m.t,m);
+  const chk=E.inCheck(S)?S.b.indexOf(S.t=='w'?'K':'k'):-1,foc=document.activeElement?.closest?.('.cb [data-q]')?.dataset.q;let html='';
+  for(let di=0;di<64;di++){const q=flip?63-di:di,r=q>>3,c=q&7,p=S.b[q],cls=['q',(r+c)%2?'d':'l'];
+   if(lm&&(q==lm.f||q==lm.t))cls.push('last');if(q==sel)cls.push('sel');if(q==chk)cls.push('chk');
    if(tg.has(q))cls.push(p||tg.get(q).ep?'ring':'dot');if(drag?.on&&q==drag.sq)cls.push('lift');
    html+=`<button class="${cls.join(' ')}" data-q="${q}" aria-label="${'abcdefgh'[c]}${8-r}${p?', '+NAME[p]:''}${tg.has(q)?', can move here':''}">${p?pc(p):''}${(di&7)==0?`<span class="co cr">${8-r}</span>`:''}${di>>3==7?`<span class="co cf">${'abcdefgh'[c]}</span>`:''}</button>`}
   board.innerHTML=html;if(foc!=null)board.querySelector(`[data-q="${foc}"]`)?.focus({preventScroll:true});
-  if(anim&&!h.calm)animate(anim);status();caps();moves();if(over)banner()}
+  if(anim&&!h.calm)animate(anim);status();players(S);moves();if(over&&view==null&&!seen)banner()}
  function animate(m){const pos=q=>{const di=flip?63-q:q;return[di&7,di>>3]};
   const go=(f,t)=>{const el=board.querySelector(`[data-q="${t}"] svg`);if(!el)return;const[a,b]=pos(f),[c,d]=pos(t);
    el.animate([{transform:`translate(${(a-c)*113.6}%,${(b-d)*113.6}%)`},{transform:'none'}],{duration:210,easing:'cubic-bezier(.2,.8,.3,1)'})};
   go(m.f,m.t);if(m.cs)go(m.t>m.f?m.f+3:m.f-4,m.t>m.f?m.f+1:m.f-1)}
  function status(){let t;if(over)t=over;else if(busy)t='Computer is thinking';else{t=opt.mode=='cpu'?(s.t==opt.me?'Your move':'Computer to move'):(s.t=='w'?'White':'Black')+' to move';if(E.inCheck(s))t+=', check!'}
-  stEl.textContent=t;stEl.classList.toggle('think',!!busy&&!over)}
- function caps(){const cnt={};s.b.forEach(p=>{if(p)cnt[p]=(cnt[p]||0)+1});const full={q:1,r:2,b:2,n:2,p:8};let mat=0;
-  s.b.forEach(p=>{if(p)mat+=(p<'a'?1:-1)*E.V[p.toLowerCase()]});
+  stEl.textContent=t;stEl.classList.toggle('think',!!busy&&!over);
+  vwEl.textContent=view==null?'':`Viewing ${view?Math.ceil(view/2)+(view%2?'. ':'... ')+hist[view-1].san:'the starting position'}. Tap the board to go back to the game.`;
+  const at=view??hist.length;navB[0].disabled=navB[1].disabled=!at;navB[2].disabled=navB[3].disabled=at>=hist.length}
+ // Player bars above and below the board: who, what they have captured, and their material lead.
+ function players(S){const cnt={};S.b.forEach(p=>{if(p)cnt[p]=(cnt[p]||0)+1});const full={q:1,r:2,b:2,n:2,p:8};let mat=0;
+  S.b.forEach(p=>{if(p)mat+=(p<'a'?1:-1)*E.V[p.toLowerCase()]});
   const lost=col=>'qrbnp'.split('').map(u=>{const p=col=='w'?u.toUpperCase():u;return pc(p).repeat(Math.max(0,full[u]-(cnt[p]||0)))}).join('');
-  capW.innerHTML=`White has taken&nbsp;${lost('b')||'nothing'}${mat>0?`<b>+${mat/100|0}</b>`:''}`;
-  capB.innerHTML=`Black has taken&nbsp;${lost('w')||'nothing'}${mat<0?`<b>+${-mat/100|0}</b>`:''}`}
- function moves(){mvEl.innerHTML=hist.map((e,i)=>(i%2?'':`<span>${i/2+1}.</span>`)+`<span class="${i==hist.length-1?'cur':''}">${e.san}</span>`).join('')||'<span></span><span>No moves yet</span>';mvEl.scrollTop=1e9}
+  const bar=(el,col)=>{const cpu=opt.mode=='cpu',name=cpu?(col==opt.me?'You':'Computer'):col=='w'?'White':'Black',lead=(col=='w'?1:-1)*mat/100|0;
+   el.innerHTML=`<i class="p${col}">${pc(col=='w'?'K':'k')}</i><strong>${name}${cpu&&col!=opt.me?`<small>${opt.elo} Elo</small>`:''}</strong><span class="ccap">${lost(col=='w'?'b':'w')}${lead>0?`<b>+${lead}</b>`:''}</span>${!over&&view==null&&s.t==col?'<span class="turn" title="To move"></span>':''}`};
+  bar(plTop,flip?'w':'b');bar(plBot,flip?'b':'w')}
+ function moves(){const at=view??hist.length;
+  mvEl.innerHTML=hist.map((e,i)=>(i%2?'':`<span>${i/2+1}.</span>`)+`<button data-k="${i+1}"${i+1==at?' class="cur" aria-current="step"':''}>${e.san}</button>`).join('')||'<p class="none">No moves yet</p>';
+  const c=mvEl.querySelector('.cur');if(c)mvEl.scrollTop=c.offsetTop-mvEl.clientHeight/2;else if(!at)mvEl.scrollTop=0}
  function banner(){const el=document.createElement('div');el.className='cban';el.innerHTML='<h3></h3><div><button class="play">New game</button><button class="chip">See board</button></div>';
-  el.querySelector('h3').textContent=over;board.append(el);const[a,b]=el.querySelectorAll('button');a.onclick=newGame;b.onclick=()=>el.remove()}
+  el.querySelector('h3').textContent=over;board.append(el);const[a,b]=el.querySelectorAll('button');a.onclick=newGame;b.onclick=()=>{seen=true;el.remove()}}
  function finish(w,why){if(w=='d'){over=why;h.sfx.step()}
   else if(opt.mode=='cpu'){const won=w==opt.me;over=won?`Checkmate. You win!`:'Checkmate. The computer wins.';if(won){pts+=Math.round(opt.elo/100);h.score(pts);h.sfx.win()}else h.sfx.lose()}
   else{over=`Checkmate. ${w=='w'?'White':'Black'} wins!`;h.sfx.win()}}
@@ -176,7 +202,7 @@ start(h){
   else if(keys.filter(k=>k==keys[keys.length-1]).length>=3)finish('d','Draw by repetition');
   else if(E.insufficient(s))finish('d','Draw: not enough pieces left to mate');
   if(!over)(chk?h.sfx.check:m.x?h.sfx.capture:h.sfx.move)();else if(m.x)h.sfx.capture();
-  render(anim?m:null);if(!over&&!human())think()}
+  render(anim&&view==null?m:null);if(!over&&!human())think()}
  // Elo -> search settings. Estimates, not a measured rating: blunders and noise fall and depth rises as Elo goes up.
  const eloCfg=e=>{const t=(a,b,lo,hi)=>lo+(hi-lo)*Math.max(0,Math.min(1,(e-a)/(b-a)));
   if(e<400)return{d:1,q:0,noise:t(100,400,420,260),blunder:t(100,400,.75,.45)};
@@ -204,7 +230,7 @@ start(h){
    if(!m){const cf=eloCfg(opt.elo);m=Math.random()<cf.blunder?ms[Math.random()*ms.length|0]:E.best(s,cf.d,cf.noise,cf.q,cf.ms||0)}
    const wait=380-(Date.now()-t0);if(wait>0)await timeout(wait);if(my!=token||!root.isConnected)return;
    busy=0;legalNow=ms;doMove(m)})}
- function undo(){if(!hist.length)return;token++;busy=0;over='';let n=opt.mode=='cpu'&&human()?2:1;n=Math.min(n,hist.length);
+ function undo(){if(!hist.length)return;token++;busy=0;over='';view=null;seen=false;let n=opt.mode=='cpu'&&human()?2:1;n=Math.min(n,hist.length);
   for(let i=0;i<n;i++){s=hist.pop().s;keys.pop()}lastM=hist.length?hist[hist.length-1].m:null;sel=-1;h.sfx.tap();render();if(!human())think()}
  function promote(ms,anim){const w=s.t=='w',el=document.createElement('div');el.className='prom';
   el.innerHTML='<span>Promote to</span><div>'+'qrnb'.split('').map(u=>`<button data-u="${u}" aria-label="${NAME[u].replace('black ','')}">${pc(w?u.toUpperCase():u)}</button>`).join('')+'</div>';
@@ -216,14 +242,19 @@ start(h){
  const pick=(q,e)=>{if(sel>=0&&q!=sel&&!mine(q)){if(!tryMove(sel,q,true)){sel=-1;h.sfx.wrong();render()}return}
   if(mine(q)){const was=sel==q;sel=q;if(!was)h.sfx.tap();if(e){drag={sq:q,x:e.clientX,y:e.clientY,on:false,was};board.setPointerCapture(e.pointerId)}else if(was)sel=-1;render()}
   else if(sel>=0){sel=-1;render()}};
- h.on(board,'pointerdown',e=>{if(e.button>0||e.target.closest('.prom,.cban')||!canAct())return;const q=sqAt(e);if(q<0)return;e.preventDefault();pick(q,e)});
- h.on(board,'click',e=>{if(e.detail!==0||e.target.closest('.prom,.cban')||!canAct())return;const t=e.target.closest('[data-q]');if(t)pick(+t.dataset.q)});
+ h.on(board,'pointerdown',e=>{if(view!=null&&!e.target.closest('.cban')){e.preventDefault();setView(hist.length);return}if(e.button>0||e.target.closest('.prom,.cban')||!canAct())return;const q=sqAt(e);if(q<0)return;e.preventDefault();pick(q,e)});
+ h.on(board,'click',e=>{if(e.detail!==0||e.target.closest('.prom,.cban'))return;if(view!=null){setView(hist.length);return}if(!canAct())return;const t=e.target.closest('[data-q]');if(t)pick(+t.dataset.q)});
  h.on(board,'pointermove',e=>{if(!drag)return;if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.on=true;
    ghost=document.createElement('div');ghost.className='ghost';ghost.innerHTML=pc(s.b[drag.sq]);const z=board.getBoundingClientRect().width/8;ghost.style.width=ghost.style.height=z+'px';root.append(ghost);render()}
   ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'});
  const endDrag=e=>{if(!drag)return;const d=drag;drag=null;ghost?.remove();ghost=null;
   if(d.on){const q=sqAt(e);if(q>=0&&q!=d.sq&&tryMove(d.sq,q,false))return;render()}else if(d.was){sel=-1;render()}};
  h.on(board,'pointerup',endDrag);h.on(board,'pointercancel',endDrag);
+ const NAV={first:()=>0,prev:()=>(view??hist.length)-1,next:()=>(view??hist.length)+1,last:()=>hist.length};
+ h.on(root,'click',e=>{const k=e.target.closest('.cmv [data-k]'),n=e.target.closest('[data-n]');
+  if(k)setView(+k.dataset.k);if(n)setView(NAV[n.dataset.n](),n.dataset.n=='next')});
+ h.on(window,'keydown',e=>{if(e.target.closest?.('input,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;
+  const n={ArrowLeft:'prev',ArrowRight:'next',Home:'first',End:'last'}[e.key];if(!n||!hist.length)return;e.preventDefault();setView(NAV[n](),n=='next')});
  h.on(root,'click',e=>{const b=e.target.closest('[data-g] button,[data-a]');if(!b)return;
   if(b.dataset.a){({undo,flip:()=>{flip=!flip;render()},new:newGame})[b.dataset.a]();return}
   const g=b.closest('[data-g]').dataset.g,v=b.dataset.v;if(opt[g]===v)return;opt[g]=v;st.set('chess-'+g,v);

@@ -56,7 +56,7 @@ const FX=()=>{let ps=[],ts=[],sh=0,fl=0,flc='#fff';return{
   if(fl>0&&W){g.globalAlpha=fl;g.fillStyle=flc;g.fillRect(-20,-20,W+40,H+40)}g.globalAlpha=1}}};
 
 const stage=$('#stage'),padBox=$('#pad'),scEl=$('#sc'),bsEl=$('#bs'),pauseBtn=$('#pause'),muteBtn=$('#mute');
-const setMute=m=>{muted=m;store.set('mute',m);muteBtn.textContent=m?'Sound off':'Sound on';muteBtn.setAttribute('aria-pressed',m)};
+const setMute=m=>{muted=m;store.set('mute',m);muteBtn.classList.toggle('off',m);muteBtn.setAttribute('aria-label',m?'Turn sound on':'Turn sound off');muteBtn.title=m?'Sound is off':'Sound is on'};
 setMute(muted);muteBtn.onclick=()=>{setMute(!muted);if(!muted)S.tap()};
 let stop=()=>{};
 
@@ -70,7 +70,7 @@ function run(id){
  const offs=[],tos=[];let raf=0,best=+store.get(id,0)||0,score=0,paused=false,ended=false,pov=null;const best0=best;
  scEl.textContent=0;bsEl.textContent=best;
  const on=(t,e,f,o)=>{t.addEventListener(e,f,o);offs.push(()=>t.removeEventListener(e,f,o))};
- const setPause=p=>{if(ended||p==paused)return;paused=p;pauseBtn.textContent=p?'Resume':'Pause';
+ const setPause=p=>{if(ended||p==paused)return;paused=p;pauseBtn.classList.toggle('on',p);pauseBtn.setAttribute('aria-label',p?'Resume':'Pause');
   if(p)pov=overlay('Paused','Press P or tap to carry on',[['Resume',()=>setPause(false)]],()=>setPause(false));else{pov?.remove();pov=null}};
  const KEY={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',' ':'space'};
  const h={
@@ -78,7 +78,7 @@ function run(id){
   after(ms,f){const t=setTimeout(f,ms);tos.push(t);return t},
   loop(f){let l=0;const s=t=>{raf=requestAnimationFrame(s);const dt=l?Math.min(.05,(t-l)/1000):0;l=t;if(!paused)f(dt)};raf=requestAnimationFrame(s)},
   get paused(){return paused},get ended(){return ended},
-  pausable(){pauseBtn.hidden=false;pauseBtn.textContent='Pause';on(window,'keydown',e=>{if((e.key=='p'||e.key=='P')&&!e.target.closest('input'))setPause(!paused)});
+  pausable(){pauseBtn.hidden=false;pauseBtn.classList.remove('on');pauseBtn.setAttribute('aria-label','Pause');on(window,'keydown',e=>{if((e.key=='p'||e.key=='P')&&!e.target.closest('input'))setPause(!paused)});
    on(document,'visibilitychange',()=>document.hidden&&setPause(true));on(window,'blur',()=>setPause(true))},
   score(n){score=n;scEl.textContent=n;if(n>best){best=n;store.set(id,n);bsEl.textContent=n}},
   add(n){h.score(score+n)},

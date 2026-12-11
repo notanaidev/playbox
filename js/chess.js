@@ -81,6 +81,7 @@ k:'<path d="M21 3.5h3v3h3v3h-3V14h-3V9.5h-3v-3h3z"/><path d="M11 20.5c0-3 2.5-5 
 const BASE='<path d="M11 38.5h23a2 2 0 0 1 2 2v1.5H9v-1.5a2 2 0 0 1 2-2z"/>';
 const inner=p=>{const w=p<'a',ln=w?'#1b1f3b':'#c3ccff';return `<g fill="${w?'#fbfbff':'#262b52'}" stroke="${w?'#1b1f3b':'#0b0e24'}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${(PS[p.toLowerCase()]+BASE).replace(/class="dl"/g,`fill="none" stroke="${ln}"`).replace(/class="df"/g,`fill="${ln}" stroke="none"`)}</g>`};
 const pc=p=>`<svg viewBox="0 0 45 45" aria-hidden="true">${inner(p)}</svg>`;
+PB.chessKit={E,pc};
 const NAME={};['pawn','knight','bishop','rook','queen','king'].forEach((n,i)=>{const c='pnbrqk'[i];NAME[c]='black '+n;NAME[c.toUpperCase()]='white '+n});
 
 PB.css(`.chs{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;justify-content:center;width:min(920px,94vw)}
@@ -94,7 +95,7 @@ PB.css(`.chs{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;justify
 .cb .ring::after{content:'';position:absolute;inset:5%;border-radius:50%;border:clamp(3px,.9vw,6px) solid rgba(17,21,46,.3);z-index:2}
 .cb .co{position:absolute;font:800 clamp(9px,1.6vw,12px) Nunito,sans-serif;z-index:1;pointer-events:none}.cb .cf{right:4px;bottom:1px}.cb .cr{left:4px;top:1px}
 .cb .l .co{color:#5d73d4}.cb .d .co{color:#eef1ff}.cb .lift svg{opacity:.3}
-.ghost{position:fixed;pointer-events:none;z-index:60;transform:translate(-50%,-55%) scale(1.15);filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}.ghost svg{width:100%;height:100%}
+.chs .ghost{position:fixed;pointer-events:none;z-index:60;transform:translate(-50%,-55%) scale(1.15);filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}.chs .ghost svg{width:100%;height:100%}
 .cside{flex:1 1 260px;max-width:340px;display:grid;gap:12px}
 .cpan{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 3px 0 var(--line)}
 .cpan h4{margin:0 0 6px;font:600 15px Fredoka,sans-serif;color:var(--mut)}

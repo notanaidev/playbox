@@ -1,10 +1,10 @@
 # Playbox
 
-An ad-free browser game portal in the spirit of Poki: 19 games, no ads, no trackers, no accounts.
+An ad-free site of classic games you could play at a real table: no ads, no trackers, no accounts.
 
-**Board and cards:** Chess, Connect Four, Reversi, Tic-tac-toe, Solitaire
-**Arcade:** Snake, Flap, Breakout, Blocks, Invaders, Asteroids, Pong, Stack, Hop
-**Puzzle:** 2048, Memory, Mines, Sudoku, Gems
+**Board:** Chess, Connect Four, Tic-tac-toe
+**Cards:** Solitaire
+**Puzzle:** Sudoku, Memory
 
 ## Run it
 
@@ -27,7 +27,7 @@ Create `js/mygame.js`:
 
 ```js
 PB.G.mygame = {
-  name: 'My game', cat: 'Arcade', blurb: 'One line for the card.', help: 'How to play.',
+  name: 'My game', cat: 'Board', blurb: 'One line for the card.', help: 'How to play.',
   art: '<rect width="160" height="100" fill="#2e5bff"/>', // SVG for the 160x100 card
   start(h) { /* build into h.stage; use h.loop, h.keys, h.score, h.over ... */ }
 };

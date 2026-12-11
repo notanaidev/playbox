@@ -5,19 +5,19 @@ PB.css(`.solw{display:grid;gap:10px;width:min(800px,96vw)}
 .solbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.solbar span{font-weight:800;color:var(--mut);margin-right:6px}.solbar b{font:600 20px Fredoka,sans-serif;color:var(--ink)}
 .solb{position:relative;width:100%;background:#1f7a4d radial-gradient(ellipse at 50% 0,#2a9a62,#1a6a42 70%);border-radius:18px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12),0 8px 0 #134e30;touch-action:none;overflow:hidden}
 .slot{position:absolute;border-radius:calc(var(--cw)*.09);border:2px dashed rgba(255,255,255,.3);display:grid;place-items:center;color:rgba(255,255,255,.35);font:600 calc(var(--cw)*.34) Fredoka,sans-serif}
-.card{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.4);border-radius:calc(var(--cw)*.09);transition:transform .22s cubic-bezier(.25,.8,.3,1);cursor:pointer;will-change:transform}
-.card.drag{transition:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
-.card .fa,.card .ba{position:absolute;inset:0;border-radius:inherit;box-shadow:0 1px 2px rgba(0,0,0,.35)}
-.card .fa{background:#fff;color:#11152e;display:none;overflow:hidden}.card.up .fa{display:block}.card.up .ba{display:none}
-.card.red .fa{color:#e11d48}
-.card .ba{background:repeating-linear-gradient(45deg,#2e5bff 0 5px,#3d68ff 5px 10px);border:3px solid #fff}
-.card .tl{position:absolute;left:7%;top:4%;font:700 calc(var(--cw)*.24) Fredoka,sans-serif;line-height:.95;text-align:center}
-.card .tl i{display:block;font-style:normal;font-size:.8em}
-.card .md{position:absolute;right:8%;bottom:6%;font:600 calc(var(--cw)*.5) Fredoka,sans-serif;line-height:1}
-.card .fc{position:absolute;right:8%;bottom:5%;width:52%;height:58%;border-radius:8%;background:currentColor;opacity:.12}
-.card .fc+.md{right:15%;bottom:12%;font-size:calc(var(--cw)*.42)}
-.card.shake{animation:sshk .3s}@keyframes sshk{25%{margin-left:-5px}75%{margin-left:5px}}
-.card.hl .fa{box-shadow:0 0 0 3px #ffd23f}`);
+.solb .card{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.4);border-radius:calc(var(--cw)*.09);transition:transform .22s cubic-bezier(.25,.8,.3,1);cursor:pointer;will-change:transform}
+.solb .card.drag{transition:none;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.solb .card .fa,.solb .card .ba{position:absolute;inset:0;border-radius:inherit;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.solb .card .fa{background:#fff;color:#11152e;display:none;overflow:hidden}.solb .card.up .fa{display:block}.solb .card.up .ba{display:none}
+.solb .card.red .fa{color:#e11d48}
+.solb .card .ba{background:repeating-linear-gradient(45deg,#2e5bff 0 5px,#3d68ff 5px 10px);border:3px solid #fff}
+.solb .card .tl{position:absolute;left:7%;top:4%;font:700 calc(var(--cw)*.24) Fredoka,sans-serif;line-height:.95;text-align:center}
+.solb .card .tl i{display:block;font-style:normal;font-size:.8em}
+.solb .card .md{position:absolute;right:8%;bottom:6%;font:600 calc(var(--cw)*.5) Fredoka,sans-serif;line-height:1}
+.solb .card .fc{position:absolute;right:8%;bottom:5%;width:52%;height:58%;border-radius:8%;background:currentColor;opacity:.12}
+.solb .card .fc+.md{right:15%;bottom:12%;font-size:calc(var(--cw)*.42)}
+.solb .card.shake{animation:sshk .3s}@keyframes sshk{25%{margin-left:-5px}75%{margin-left:5px}}
+.solb .card.hl .fa{box-shadow:0 0 0 3px #ffd23f}`);
 PB.G.solitaire={name:'Solitaire',cat:'Cards',blurb:'Classic Klondike: build the four suits from ace to king.',
 help:'Drag cards, or tap one to send it to the best spot. Build down in alternating colours on the table and up by suit on the four piles at the top. Tap the deck to draw. When every card is face up the game finishes itself.',
 art:`<rect width="160" height="100" fill="#1f7a4d"/>${[[18,22,-12,'A',0],[44,14,-4,'K',1],[72,12,4,'Q',3],[100,16,12,'J',2]].map(([x,y,r,k,s])=>`<g transform="rotate(${r} ${x+20} ${y+28})"><rect x="${x}" y="${y+2}" width="40" height="56" rx="4" fill="#0f4d2f"/><rect x="${x}" y="${y}" width="40" height="56" rx="4" fill="#fff"/><text x="${x+7}" y="${y+14}" font-family="Fredoka" font-weight="700" font-size="11" fill="${red(s)?'#e11d48':'#11152e'}">${k}</text><text x="${x+28}" y="${y+48}" font-family="Fredoka" font-size="20" text-anchor="middle" fill="${red(s)?'#e11d48':'#11152e'}">${SU[s]}</text></g>`).join('')}<rect x="122" y="56" width="30" height="40" rx="3" fill="#fff"/><rect x="124" y="58" width="26" height="36" rx="2" fill="#2e5bff"/>`,

@@ -53,15 +53,18 @@ function evaluate(s){const b=s.b;let sc=0,np=0;for(const p of b)if(p&&p!='p'&&p!
   const v=V[u]+(u=='k'&&end?PST.e:PST[u])[idx];sc+=w?v:-v}
  return s.t=='w'?sc:-sc}
 const order=ms=>{for(const m of ms)m.o=(m.x?10*V[m.x.toLowerCase()]-V[m.p.toLowerCase()]/10+1000:0)+(m.pr?800:0);return ms.sort((a,b)=>b.o-a.o)};
-function quiesce(s,a,bt,d){const sp=evaluate(s);if(sp>=bt)return bt;if(sp>a)a=sp;if(d<=0)return a;
+function quiesce(s,a,bt,d){if(DL&&(++NC&1023)==0&&Date.now()>DL)throw TO;const sp=evaluate(s);if(sp>=bt)return bt;if(sp>a)a=sp;if(d<=0)return a;
  for(const m of order(pseudo(s,true))){const n=make(s,m);if(inCheck(n,s.t))continue;const v=-quiesce(n,-bt,-a,d-1);if(v>=bt)return bt;if(v>a)a=v}return a}
-let QD=4;
-function search(s,d,a,bt,ply){if(d<=0)return quiesce(s,a,bt,QD);let any=0;
+function search(s,d,a,bt,ply){if(DL&&(++NC&1023)==0&&Date.now()>DL)throw TO;if(d<=0)return quiesce(s,a,bt,QD);let any=0;
  for(const m of order(pseudo(s))){const n=make(s,m);if(inCheck(n,s.t))continue;any=1;const v=-search(n,d-1,-bt,-a,ply+1);if(v>=bt)return bt;if(v>a)a=v}
  return any?a:inCheck(s)?-30000+ply:0}
-function best(s,depth,noise=0,qd=4){QD=qd;const ms=order(legal(s));let bm=ms[0],bv=-1e9;
- for(const m of ms){const v=(noise?-search(make(s,m),depth-1,-1e9,1e9,1)+(Math.random()*2-1)*noise:-search(make(s,m),depth-1,-1e9,-bv,1));if(v>bv){bv=v;bm=m}}
- return bm}
+let QD=4,DL=0,NC=0;const TO={};
+// Iterative deepening: each finished depth refines the move; a time limit (ms) stops early and keeps the last finished answer.
+function best(s,depth,noise=0,qd=4,ms_=0){QD=qd;const ms=order(legal(s));let bm=ms[0];DL=ms_?Date.now()+ms_:0;
+ try{for(let d=1;d<=depth;d++){let bv=-1e9,cur=ms[0];
+  for(const m of ms){const v=noise?-search(make(s,m),d-1,-1e9,1e9,1)+(Math.random()*2-1)*noise:-search(make(s,m),d-1,-1e9,-bv,1);if(v>bv){bv=v;cur=m}}
+  bm=cur;ms.splice(ms.indexOf(cur),1);ms.unshift(cur)}}catch(e){if(e!==TO)throw e}
+ DL=0;return bm}
 function san(s,m,lm){if(m.cs)return m.t>m.f?'O-O':'O-O-O';const F=i=>'abcdefgh'[i&7],R=i=>8-(i>>3),Q=i=>F(i)+R(i),u=m.p.toUpperCase();let o='';
  if(u=='P'){if(m.x)o=F(m.f)+'x';o+=Q(m.t);if(m.pr)o+='='+m.pr.toUpperCase()}
  else{o=u;const amb=lm.filter(x=>x.p===m.p&&x.t===m.t&&x.f!==m.f);if(amb.length){const sf=amb.some(x=>(x.f&7)==(m.f&7)),sr=amb.some(x=>(x.f>>3)==(m.f>>3));o+=!sf?F(m.f):!sr?R(m.f):Q(m.f)}if(m.x)o+='x';o+=Q(m.t)}
@@ -109,8 +112,8 @@ PB.css(`.chs{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;justify
 .erng{width:100%;margin:10px 0 2px;accent-color:#2e5bff;height:28px}.enote{margin:0;font-size:14px;color:var(--mut)}
 .think::after{content:'…';animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}`);
 
-PB.G.chess={name:'Chess',cat:'Board',blurb:'Take on the computer at any Elo from 400 to 1800, or a friend.',
-help:'Click a piece, or drag it, to see where it can go. Undo takes back your last move. Set the computer anywhere from 400 to 1800 Elo, in steps of 10. Beating it scores its Elo divided by 100, so a win at 1350 is worth 14 points.',
+PB.G.chess={name:'Chess',cat:'Board',blurb:'Take on the computer at any Elo from 100 to 3000, or a friend.',
+help:'Click a piece, or drag it, to see where it can go. Undo takes back your last move. Set the computer anywhere from 100 to 3000 Elo, in steps of 10. Beating it scores its Elo divided by 100, so a win at 1350 is worth 14 points.',
 art:`<rect width="160" height="100" fill="#1b2470"/>${[...Array(40)].map((_,i)=>`<rect x="${(i%8)*20}" y="${(i/8|0)*20}" width="20" height="20" fill="${((i%8)+(i/8|0))%2?'#7b90ea':'#e6ebff'}"/>`).join('')}<rect y="66" width="160" height="34" fill="#1b2470" opacity=".25"/><g transform="translate(20,10) scale(1.85)">${inner('N')}</g><g transform="translate(74,6) scale(1.95)">${inner('k')}</g>`,
 start(h){
  const st=h.store,opt={mode:st.get('chess-mode','cpu'),elo:+st.get('chess-elo',1200),me:st.get('chess-me','w')};
@@ -119,7 +122,7 @@ start(h){
  root.innerHTML=`<div class="cb" role="grid" aria-label="Chess board"></div><div class="cside">
  <div class="cpan"><div class="cst" aria-live="polite"></div><div class="ccap"></div><div class="ccap"></div></div>
  <div class="cpan"><h4>Opponent</h4><div class="copts" data-g="mode"><button class="chip" data-v="cpu">Computer</button><button class="chip" data-v="2p">Two players</button></div>
-  <div class="cpu"><h4 style="margin-top:12px">Computer strength</h4><div class="celo"><button class="chip" data-e="-10" aria-label="10 Elo lower">−</button><label><input type="number" min="400" max="1800" step="10" aria-label="Computer Elo"> Elo</label><button class="chip" data-e="10" aria-label="10 Elo higher">+</button></div><input class="erng" type="range" min="400" max="1800" step="10" aria-label="Computer Elo slider"><p class="enote"></p>
+  <div class="cpu"><h4 style="margin-top:12px">Computer strength</h4><div class="celo"><button class="chip" data-e="-10" aria-label="10 Elo lower">−</button><label><input type="number" min="100" max="3000" step="10" aria-label="Computer Elo"> Elo</label><button class="chip" data-e="10" aria-label="10 Elo higher">+</button></div><input class="erng" type="range" min="100" max="3000" step="10" aria-label="Computer Elo slider"><p class="enote"></p>
   <h4 style="margin-top:12px">You play</h4><div class="copts" data-g="me"><button class="chip" data-v="w">White</button><button class="chip" data-v="b">Black</button></div></div></div>
  <div class="cpan"><h4>Moves</h4><div class="cmv"></div></div>
  <div class="copts"><button class="chip" data-a="undo">Undo</button><button class="chip" data-a="flip">Flip board</button><button class="chip" data-a="new">New game</button></div></div>`;
@@ -164,14 +167,17 @@ start(h){
   render(anim?m:null);if(!over&&!human())think()}
  // Elo -> search settings. Estimates, not a measured rating: blunders and noise fall and depth rises as Elo goes up.
  const eloCfg=e=>{const t=(a,b,lo,hi)=>lo+(hi-lo)*Math.max(0,Math.min(1,(e-a)/(b-a)));
+  if(e<400)return{d:1,q:0,noise:t(100,400,420,260),blunder:t(100,400,.75,.45)};
   if(e<800)return{d:1,q:0,noise:t(400,800,260,120),blunder:t(400,800,.45,.15)};
   if(e<1200)return{d:1,q:4,noise:t(800,1200,120,60),blunder:t(800,1200,.15,.05)};
   if(e<1500)return{d:2,q:4,noise:t(1200,1500,60,20),blunder:t(1200,1500,.05,.01)};
   if(e<1700)return{d:3,q:4,noise:t(1500,1700,20,6),blunder:0};
-  return{d:4,q:4,noise:t(1700,1800,6,0),blunder:0}};
+  if(e<2000)return{d:4,q:4,noise:t(1700,2000,6,0),blunder:0,ms:2500};
+  if(e<2500)return{d:5,q:6,noise:0,blunder:0,ms:3500};
+  return{d:7,q:6,noise:0,blunder:0,ms:t(2500,3000,4500,7000)}};
  function think(){busy=1;status();const my=++token,cf=eloCfg(opt.elo);
   h.after(380,()=>{if(my!=token)return;const ms=E.legal(s);
-   const m=Math.random()<cf.blunder?ms[Math.random()*ms.length|0]:E.best(s,cf.d,cf.noise,cf.q);
+   const m=Math.random()<cf.blunder?ms[Math.random()*ms.length|0]:E.best(s,cf.d,cf.noise,cf.q,cf.ms||0);
    if(my!=token)return;busy=0;legalNow=ms;doMove(m)})}
  function undo(){if(!hist.length)return;token++;busy=0;over='';let n=opt.mode=='cpu'&&human()?2:1;n=Math.min(n,hist.length);
   for(let i=0;i<n;i++){s=hist.pop().s;keys.pop()}lastM=hist.length?hist[hist.length-1].m:null;sel=-1;h.sfx.tap();render();if(!human())think()}
@@ -198,8 +204,8 @@ start(h){
   const g=b.closest('[data-g]').dataset.g,v=b.dataset.v;if(opt[g]===v)return;opt[g]=v;st.set('chess-'+g,v);
   newGame()});
  const eNum=root.querySelector('.celo input'),eRng=root.querySelector('.erng'),eNote=root.querySelector('.enote');
- const setElo=v=>{v=Math.round(Math.max(400,Math.min(1800,+v||1200))/10)*10;opt.elo=v;st.set('chess-elo',v);eNum.value=eRng.value=v;
-  eNote.textContent=v<800?'Beginner: still learning how the pieces move':v<1200?'Casual: hangs pieces now and then':v<1500?'Club player: rarely blunders':v<1700?'Strong club player':'Expert: the strongest it gets'};
+ const setElo=v=>{v=Math.round(Math.max(100,Math.min(3000,+v||1200))/10)*10;opt.elo=v;st.set('chess-elo',v);eNum.value=eRng.value=v;
+  eNote.textContent=v<400?'Brand new: mostly random moves':v<800?'Beginner: still learning how the pieces move':v<1200?'Casual: hangs pieces now and then':v<1500?'Club player: rarely blunders':v<1700?'Strong club player':v<2000?'Expert: thinks for up to 2–3 seconds':'Thinks longer and deeper. The engine tops out around 2000 real Elo, so settings above that are its best effort, not true master strength'};
  setElo(opt.elo);
  h.on(eRng,'input',()=>setElo(eRng.value));h.on(eNum,'change',()=>setElo(eNum.value));
  h.on(root,'click',e=>{const b=e.target.closest('[data-e]');if(b)setElo(opt.elo+ +b.dataset.e)});

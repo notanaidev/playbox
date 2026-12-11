@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playbox</title>
+<meta name="claude:search" content="Playbox is an ad-free browser game portal in the style of Poki or CrazyGames. Pick from nineteen free games, including Chess, Solitaire, Sudoku, Connect Four, Reversi, Gems, Invaders, Asteroids, Pong, Stack, Hop, Snake, 2048, Flap, Breakout, Memory, Mines, Tic-tac-toe and Blocks, with sound, animation, difficulty levels and touch controls. Chess plays against a computer at three levels or two players on one device. Bright cobalt arcade look with illustrated game tiles, search, categories and a best score for each game.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5ff,#0b0f2a);--ink:light-dark(#11152e,#eef1ff);--card:light-dark(#fff,#161c45);--line:light-dark(#dfe4fb,#262e66);--blue:light-dark(#2e5bff,#2341d6);--pink:#ff4f8b;--sun:#ffd23f;--mut:light-dark(#5b628a,#a9b0dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0;font-weight:600}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+.play{background:var(--sun);color:#11152e;border:0;border-radius:99px;padding:12px 26px;font:600 20px Fredoka,sans-serif;min-height:48px;box-shadow:0 4px 0 #c99a00}
+.play:active{transform:translateY(3px);box-shadow:0 1px 0 #c99a00}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:800}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--blue);color:#fff}
+.top{display:flex;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:600 28px Fredoka,sans-serif;color:#fff;text-decoration:none}
+.top input{flex:1 1 220px;max-width:420px;margin-left:auto;font:inherit;font-size:16px;padding:10px 18px;border-radius:99px;border:0;background:#fff;color:#11152e;min-height:44px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:center;padding-block:20px 44px}
+.hero h1{font-size:clamp(36px,5.4vw,52px)}
+.hero p{font-size:17px;max-width:32em;margin:14px 0 22px}
+.mosaic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.tile{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;background:none;box-shadow:0 8px 0 rgba(0,0,0,.22);transform:rotate(var(--r));transition:transform .2s}
+.tile:hover{transform:rotate(0) scale(1.03)}
+.tile svg{display:block;width:100%;height:auto}
+.tile span{position:absolute;left:10px;bottom:8px;background:#fff;color:#11152e;font:600 15px Fredoka,sans-serif;padding:3px 12px;border-radius:99px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.mosaic{order:-1}}
+</style>
+<header>
+ <div class="w top">
+  <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ffd23f"/><path d="M13 10l12 7-12 7z" fill="#11152e"/></svg>Playbox</a>
+  <input id="q" type="search" placeholder="Search games" aria-label="Search games">
+ </div>
+ <div class="w hero">
+  <div>
+   <h1>Free games, and not a single ad.</h1>
+   <p>Nineteen games, from chess and solitaire to Asteroids, that load instantly and play with keyboard, mouse or touch. No sign-up, no pop-ups, no video to sit through before you play again.</p>
+   <button class="play" id="rand">Surprise me</button>
+  </div>
+  <div class="mosaic" id="mosaic"></div>
+ </div>
+</header>
+
+<style>
+main{padding-block:28px 48px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.bar h2{font-size:30px;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{background:var(--card);border:0;border-radius:18px;padding:0;text-align:left;color:var(--ink);overflow:hidden;box-shadow:0 3px 0 var(--line);transition:transform .15s}
+.card:hover{transform:translateY(-4px) rotate(-1deg)}
+.card svg{display:block;width:100%;height:auto}
+.card div{padding:10px 14px 14px}
+.card h3{font-size:21px}
+.card p{margin:4px 0 0;color:var(--mut);font-size:14px;line-height:1.4}
+footer{background:var(--blue);color:#fff;padding-block:22px;font-size:15px}
+</style>
+<main class="w">
+ <div class="bar"><h2>All games</h2><div id="cats" class="bar" style="margin:0"></div></div>
+ <div class="grid" id="grid"></div>
+</main>
+<footer><div class="w">Playbox has no ads, no trackers and no accounts. Best scores are kept in this browser only.</div></footer>
+
+<style>
+#view{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:5}
+.vbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-block:12px}
+#vt{margin-right:auto;font-size:28px}
+.sc{font-weight:800;padding:0 6px}.sc b{font:600 22px Fredoka,sans-serif;color:var(--pink)}
+#stage{position:relative;margin:8px auto;width:fit-content;max-width:100%;user-select:none;-webkit-user-select:none}
+#stage canvas{display:block;max-width:100%;height:auto;border-radius:16px}
+#help{text-align:center;color:var(--mut);max-width:42em;margin:14px auto}
+.ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:rgba(10,14,40,.78);color:#fff;border-radius:16px;padding:16px;z-index:20;animation:ovin .25s ease-out}
+.ov h3{font-size:clamp(28px,6vw,40px)}.ov p{margin:0 0 8px;font-weight:800;opacity:.9}
+.ov div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ov .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+@keyframes ovin{from{opacity:0;transform:scale(.96)}}
+#pad{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;touch-action:none}
+#pad button{width:62px;height:56px;border-radius:14px;border:0;background:var(--blue);color:#fff;font:600 20px Fredoka,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#pad button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+@media(pointer:fine){#pad{display:none}}
+.row{display:flex;justify-content:center;gap:8px;margin:10px auto;align-items:center;flex-wrap:wrap}
+</style>
+<section id="view" hidden>
+ <div class="w vbar">
+  <button id="back" class="chip">← All games</button>
+  <h2 id="vt"></h2>
+  <span class="sc">Score <b id="sc">0</b></span><span class="sc">Best <b id="bs">0</b></span>
+  <button id="pause" class="chip" hidden>Pause</button>
+  <button id="mute" class="chip" aria-pressed="false">Sound on</button>
+  <button id="re" class="chip">Restart</button>
+ </div>
+ <div class="w"><div id="stage"></div><div id="pad"></div><p id="help"></p></div>
+</section>
+
+<script src="js/core.js"></script>
+<script src="js/chess.js"></script>
+<script src="js/snake.js"></script>
+<script src="js/2048.js"></script>
+<script src="js/flap.js"></script>
+<script src="js/breakout.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/mines.js"></script>
+<script src="js/ttt.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/solitaire.js"></script>
+<script src="js/connect4.js"></script>
+<script src="js/reversi.js"></script>
+<script src="js/sudoku.js"></script>
+<script src="js/gems.js"></script>
+<script src="js/invaders.js"></script>
+<script src="js/asteroids.js"></script>
+<script src="js/pong.js"></script>
+<script src="js/stack.js"></script>
+<script src="js/hop.js"></script>
+<script src="js/app.js"></script>
+</body></html>

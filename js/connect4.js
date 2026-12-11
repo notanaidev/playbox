@@ -32,14 +32,14 @@ start(h){
  let mode=h.store.get('c4-mode','hard'),b,turn='R',first='R',dead=0,streak=0,tally={R:0,Y:0,D:0},token=0,hov=-1;
  const w=document.createElement('div');w.className='c4w';
  w.innerHTML=`<div class="row" style="margin:0">${[['easy','Easy computer'],['hard','Hard computer'],['2p','Two players']].map(([v,l])=>`<button class="chip" data-m="${v}" aria-pressed="${v==mode}">${l}</button>`).join('')}</div>
- <div class="tsb"><div>${mode=='2p'?'Pink':'You'}<b>0</b></div><div>Draws<b>0</b></div><div>${mode=='2p'?'Yellow':'Computer'}<b>0</b></div></div>
+ <div class="tsb"><div>${mode=='2p'?'Red':'You'}<b>0</b></div><div>Draws<b>0</b></div><div>${mode=='2p'?'Yellow':'Computer'}<b>0</b></div></div>
  <div class="c4top">${'<span></span>'.repeat(7)}</div><div class="c4">${'<button></button>'.repeat(42)}</div><p class="tmsg" aria-live="polite" style="font:600 24px var(--font);margin:0;min-height:1.2em"></p><button class="play" hidden>Next round</button>`;
  h.stage.append(w);
  const cells=[...w.querySelectorAll('.c4 button')],tops=[...w.querySelectorAll('.c4top span')],msg=w.querySelector('.tmsg'),nx=w.querySelector('.play'),sb=w.querySelectorAll('.tsb div');
  cells.forEach((c,i)=>{c.dataset.c=i%7;c.setAttribute('aria-label',`Column ${i%7+1}`)});
  const cpuTurn=()=>mode!='2p'&&turn=='Y';
  const showHover=()=>tops.forEach((t,i)=>{t.className=(i==hov&&!dead&&!cpuTurn()&&C4.low(b,i)>=0?'on ':'')+turn});
- const status=()=>{if(!dead)msg.textContent=mode=='2p'?`${turn=='R'?'Pink':'Yellow'} to move`:turn=='R'?'Your move':'Computer is thinking…';sb[0].classList.toggle('on',!dead&&turn=='R');sb[2].classList.toggle('on',!dead&&turn=='Y');showHover()};
+ const status=()=>{if(!dead)msg.textContent=mode=='2p'?`${turn=='R'?'Red':'Yellow'} to move`:turn=='R'?'Your move':'Computer is thinking…';sb[0].classList.toggle('on',!dead&&turn=='R');sb[2].classList.toggle('on',!dead&&turn=='Y');showHover()};
  const drop=c=>{const r=C4.low(b,c);if(r<0)return false;b[r][c]=turn;const el=cells[r*7+c];el.className=turn;el.innerHTML='<span class="d"></span>';
   if(!h.calm)el.firstChild.animate([{transform:`translateY(${-(r+1.3)*118}%)`,easing:'cubic-bezier(.55,0,1,.45)'},{transform:'none',offset:.78,easing:'ease-out'},{transform:'translateY(-14%)',offset:.88,easing:'ease-in'},{transform:'none'}],{duration:260+r*55});
   h.after(150+r*50,h.sfx.move);const win=C4.winAt(b,r,c);
@@ -47,7 +47,7 @@ start(h){
  const end=(p,cells_)=>{dead=1;tally[p]++;[tally.R,tally.D,tally.Y].forEach((v,i)=>sb[i].querySelector('b').textContent=v);
   if(cells_)h.after(450,()=>cells_.forEach(([r,c])=>cells[r*7+c].classList.add('win')));
   if(mode!='2p'){streak=p=='R'?streak+1:p=='Y'?0:streak;h.score(streak)}
-  msg.textContent=p=='D'?'Board full: draw':mode=='2p'?`${p=='R'?'Pink':'Yellow'} wins!`:p=='R'?'You win!':'Computer wins';
+  msg.textContent=p=='D'?'Board full: draw':mode=='2p'?`${p=='R'?'Red':'Yellow'} wins!`:p=='R'?'You win!':'Computer wins';
   h.after(400,()=>(p=='D'?h.sfx.step:p=='Y'&&mode!='2p'?h.sfx.lose:h.sfx.win)());nx.hidden=false;status()};
  const cpu=()=>{const my=++token;h.after(450,()=>{if(my!=token)return;let c;const ok=[0,1,2,3,4,5,6].filter(i=>C4.low(b,i)>=0);
   if(mode=='easy'&&Math.random()<.35)c=ok[Math.random()*ok.length|0];else c=C4.best(b,mode=='hard'?7:2,'Y');drop(c)})};

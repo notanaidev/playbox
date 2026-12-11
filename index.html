@@ -1,168 +1,177 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playbox</title>
-<meta name="claude:search" content="Playbox is an ad-free game site of classic tabletop games: Chess, Checkers, Connect Four, Tic-tac-toe, Solitaire, Sudoku, Memory, Word Search and Crossword, playable against the computer or a friend. Dark arcade look with a featured-game banner and live chessboard, colourful game tiles, a What's new changelog and categories for board, card, puzzle and word games.">
+<meta name="claude:search" content="Playbox is an ad-free website of classic games: Chess, Checkers, Connect Four, Tic-tac-toe, Solitaire, Sudoku, Memory, Word Search and Crossword, playable against the computer or a friend. A restrained, professional dark design with a featured live chessboard, a grid of game cards with flat icons, categories, search and a changelog.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* GitHub-dark palette (the user's pick) worn as a game site: rounded display type, glowing game colours, big tiles. */
-:root{color-scheme:light dark;--font:"Mona Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--disp:Fredoka,"Mona Sans",sans-serif;
- --bg:light-dark(#f6f8fa,#0d1117);--card:light-dark(#ffffff,#151b23);--card2:light-dark(#eef1f5,#1c2330);--line:light-dark(#d1d9e0,#30363d);
- --ink:light-dark(#1f2328,#f0f6fc);--mut:light-dark(#59636e,#9198a1);--blue:light-dark(#0969da,#4493f8);--green:#238636;--greenh:#2ea043;
- --btn:light-dark(#ffffff,#21262d);--btnh:light-dark(#eef1f5,#30363d);--sel:light-dark(#ddf4ff,#388bfd26);--pink:#f778ba;--sun:#ffd23f}
+/* One typeface, one accent, flat icons, quiet borders. Game colour lives only in each game's icon. */
+:root{color-scheme:light dark;--font:Geist,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--disp:var(--font);
+ --bg:light-dark(#ffffff,#0d1117);--card:light-dark(#ffffff,#151a21);--card2:light-dark(#f4f6f8,#1b2129);--line:light-dark(#e3e7eb,#262d36);--line2:light-dark(#cfd6dd,#353d48);
+ --ink:light-dark(#0f1419,#e9edf1);--mut:light-dark(#5c6670,#8b949e);--blue:light-dark(#0a66d8,#4493f8);--acc:light-dark(#0a66d8,#2f81f7);
+ --btn:light-dark(#ffffff,#151a21);--btnh:light-dark(#f4f6f8,#1f262f);--sel:light-dark(#e8f1fd,#2f81f71f);--pink:#e5484d;--sun:#f5c400;--green:var(--acc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);overflow-x:clip}
-h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0;font-weight:600}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font);overflow-x:clip;font-feature-settings:"ss01"}
+h1,h2,h3{font-family:var(--font);margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.15}
 button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
-a{color:var(--blue);text-decoration:none}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.w{max-width:1240px;margin:auto;padding:0 20px}
-.chip,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:var(--btn);color:var(--ink);font:500 14px var(--font);transition:background .12s,border-color .12s}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.w{max-width:1160px;margin:auto;padding:0 24px}
+.chip,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:6px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--btn);color:var(--ink);font:500 14px var(--font);transition:background .12s,border-color .12s}
 .chip:hover,.btn:hover{background:var(--btnh)}
-.chip[aria-pressed=true]{background:var(--sel);border-color:var(--blue);color:var(--blue)}
-.play{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 18px;border:0;border-radius:10px;background:var(--green);color:#fff;font:600 16px var(--disp);box-shadow:0 3px 0 #145a24;transition:transform .08s,background .12s}
-.play:hover{background:var(--greenh)}.play:active{transform:translateY(2px);box-shadow:0 1px 0 #145a24}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:6px 16px;border:1px solid transparent;border-radius:8px;background:var(--acc);color:#fff;font:600 14px var(--font);transition:filter .12s}
+.play:hover{filter:brightness(1.1)}
 .row{display:flex;justify-content:center;gap:8px;margin:10px auto;align-items:center;flex-wrap:wrap}
-.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cpan,.tsb div{box-shadow:none!important;border:1px solid var(--line);border-radius:12px!important;background:var(--card)!important}
+.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cpan,.tsb div,.ckp,.wsp,.cwp{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--card)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topin{display:flex;align-items:center;gap:14px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font:600 24px var(--disp);color:var(--ink)}
-#cats{display:flex;gap:4px;margin-left:12px;overflow-x:auto}
-#cats .chip{border-color:transparent;background:transparent;border-radius:99px;font-weight:600;color:var(--mut)}
-#cats .chip:hover{color:var(--ink);background:var(--btnh)}#cats .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.srch{margin-left:auto;position:relative;width:min(280px,32vw)}
-.srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
-#q{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:15px var(--font);padding:0 36px 0 34px;outline:none}
-#q:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--sel)}
-.srch kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:1px solid var(--line);border-radius:5px;padding:0 6px;font:12px var(--font);color:var(--mut)}
-.icb{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mut)}
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:28px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.logo i{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--bg)}
+#cats{display:flex;gap:22px;height:100%}
+#cats button{border:0;background:none;padding:0;height:100%;font:500 14px var(--font);color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+#cats button:hover{color:var(--ink)}#cats button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.srch{position:relative;width:240px}
+.srch svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+#q{width:100%;height:36px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);font:14px var(--font);padding:0 34px 0 32px;outline:none}
+#q::placeholder{color:var(--mut)}#q:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--sel)}
+.srch kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:1px solid var(--line2);border-radius:4px;padding:0 5px;font:11px var(--font);color:var(--mut)}
+.icb{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--mut)}
 .icb:hover{color:var(--ink);background:var(--btnh)}
 #mute .s1,#mute.off .s0,#pause .p1,#pause.on .p0{display:none}#mute.off .s1,#pause.on .p1{display:block}
-@media(max-width:860px){.topin{flex-wrap:wrap;height:auto;padding-block:10px}#cats{order:3;width:100%;margin:0}.srch{width:auto;flex:1}}
+@media(max-width:860px){.topin{flex-wrap:wrap;height:auto;gap:12px;padding-block:12px 0}#cats{order:3;width:100%;height:42px;overflow-x:auto}.srch{width:min(240px,46vw)}}
 </style>
 <header class="top"><div class="w topin">
- <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="3" width="32" height="30" rx="9" fill="#b08800"/><rect x="1" y="1" width="32" height="29" rx="9" fill="#ffd23f"/><path d="M13 9l11 6.5L13 22z" fill="#0d1117"/></svg>Playbox</a>
+ <a class="logo" href="#"><i><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></i>Playbox</a>
  <nav id="cats" aria-label="Game categories"></nav>
- <label class="srch"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg><input id="q" type="search" placeholder="Find a game" aria-label="Find a game" autocomplete="off"><kbd>/</kbd></label>
- <button id="mute" class="icb" aria-label="Turn sound off" title="Sound"><svg class="s0 ico" width="17" height="17" viewBox="0 0 16 16"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4"/></svg><svg class="s1 ico" width="17" height="17" viewBox="0 0 16 16"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor"/><path d="M11 6l3.5 4m0-4L11 10"/></svg></button>
+ <div class="tr">
+  <label class="srch"><svg class="ico" width="15" height="15" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg><input id="q" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off"><kbd>/</kbd></label>
+  <button id="mute" class="icb" aria-label="Turn sound off" title="Sound"><svg class="s0 ico" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4"/></svg><svg class="s1 ico" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor"/><path d="M11 6l3.5 4m0-4L11 10"/></svg></button>
+ </div>
 </div></header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;padding-block:26px 8px}
-.feat{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:34px;
- background:radial-gradient(600px 300px at 12% 0%,#4493f833,transparent 70%),radial-gradient(500px 300px at 100% 100%,#a371f733,transparent 70%),var(--card)}
-.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600;color:var(--mut);background:var(--card2)}
-.badge i{width:8px;height:8px;border-radius:50%;background:#3fb950;box-shadow:0 0 0 3px #3fb95033}
-.feat h1{font-size:clamp(48px,6.4vw,76px);margin:14px 0 10px;letter-spacing:-.01em}
-.feat p{margin:0 0 22px;color:var(--mut);font-size:17px;max-width:34em}
-.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .play{font-size:18px;min-height:48px;padding:10px 26px}.acts .btn{min-height:48px;border-radius:10px}
-.dboard{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:clamp(220px,24vw,320px);aspect-ratio:1;padding:0;border:0;border-radius:12px;overflow:hidden;transform:rotate(3deg);box-shadow:0 0 0 8px #21262d,0 24px 50px -12px #000;transition:transform .25s}
-.dboard:hover{transform:rotate(0) scale(1.03)}
-.dboard span{position:relative;display:grid;place-items:center}.dboard .l{background:#e6ebff}.dboard .d{background:#7b90ea}.dboard .lm{box-shadow:inset 0 0 0 100px rgba(255,210,63,.55)}
-.dboard svg{width:88%;height:88%;filter:drop-shadow(0 1px 0 rgba(11,14,36,.25))}
-.news{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card)}
-.news h2{font-size:22px;margin-bottom:16px}
-.log{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
-.log li{position:relative;padding:0 0 14px 12px}.log li::before{content:'';position:absolute;left:-20px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--line);box-shadow:0 0 0 3px var(--card)}
-.log li:first-child::before{background:#3fb950}
-.log small{display:block;color:var(--mut);font-size:12px}
-@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.feat{grid-template-columns:minmax(0,1fr);padding:24px}.dboard{justify-self:center;width:min(78vw,300px)}}
-.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 14px}
-.sec h2{font-size:26px}.sec span{color:var(--mut);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:64px;align-items:center;padding-block:64px 56px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:18px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#3fb950}
+.hero h1{font-size:clamp(38px,5vw,58px);letter-spacing:-.035em;line-height:1.04;max-width:12ch}
+.hero p{font-size:17px;color:var(--mut);max-width:42ch;margin:18px 0 28px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .play,.acts .btn{min-height:42px;padding:8px 18px;font-size:15px}
+.feat{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.dboard{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;aspect-ratio:1;padding:0;border:0;background:none}
+.dboard span{position:relative;display:grid;place-items:center}.dboard .l{background:#e9edf1}.dboard .d{background:#8ba3b9}.dboard .lm{box-shadow:inset 0 0 0 100px rgba(245,196,0,.38)}
+.dboard svg{width:86%;height:86%}
+.featbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.featbar b{color:var(--ink);font-weight:500}.featbar .live{display:inline-flex;align-items:center;gap:6px}.featbar .live i{width:6px;height:6px;border-radius:50%;background:#e5484d;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:40px}.feat{max-width:440px}}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:48px 0 18px}
+.sec h2{font-size:22px}.sec span{color:var(--mut);font-size:14px}
 .recent{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-.rc{display:flex;align-items:center;gap:10px;flex:none;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 16px 6px 6px;font:600 16px var(--disp)}
-.rc:hover{border-color:var(--c)}.rc svg{width:54px;height:34px;border-radius:9px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:8px 8px 14px;transition:transform .16s cubic-bezier(.3,1.4,.6,1),box-shadow .16s,border-color .16s}
-.tile:hover,.tile:focus-visible{transform:translateY(-5px);border-color:var(--c);box-shadow:0 14px 34px -14px var(--c)}
-.tile .art{display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--card2)}
+.rc{display:flex;align-items:center;gap:10px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 14px 6px 6px;font-weight:500}
+.rc:hover{border-color:var(--line2);background:var(--btnh)}.rc svg{width:44px;height:28px;border-radius:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 22px}
+.tile{display:flex;flex-direction:column;text-align:left;border:0;background:none;padding:0}
+.tile .art{display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/10;outline:1px solid var(--line);outline-offset:-1px;transition:transform .2s cubic-bezier(.2,.7,.3,1)}
 .tile .art svg{display:block;width:100%;height:100%}
-.tile .art{position:relative}.tile .pl{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.7);transition:opacity .15s,transform .15s;box-shadow:0 4px 0 #145a24}
-.tile:hover .pl,.tile:focus-visible .pl{opacity:1;transform:none}
-.tile h3{font-size:20px;margin:12px 8px 2px;display:flex;align-items:center;gap:8px}
-.tile .new{font:700 11px var(--font);background:var(--sun);color:#0d1117;border-radius:6px;padding:2px 7px}
-.tile p{margin:0 8px;color:var(--mut);font-size:14px;line-height:1.4}
-.tile .meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 8px 0}
-.tile .meta span{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--card2);color:var(--mut)}
-.tile .meta .cat{color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
-.tile .meta .bst{color:var(--sun)}
-.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:18px}
-footer{margin-top:56px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:22px 0}
+.tile:hover .art,.tile:focus-visible .art{transform:translateY(-3px)}
+.tile h3{font-size:16px;letter-spacing:-.01em;margin:14px 0 3px;display:flex;align-items:center;gap:8px}
+.tile .new{font:500 11px var(--font);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 45%,transparent);border-radius:99px;padding:0 7px;line-height:18px}
+.tile p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
+.tile .meta{margin-top:8px;font-size:13px;color:var(--mut)}
+.tile .meta b{color:var(--ink);font-weight:500}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--line2);border-radius:12px}
+.logs{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.logs p{color:var(--mut);margin:8px 0 0;font-size:14px}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.log li:first-child{padding-top:0}
+.log small{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}.log small b{display:block;color:var(--ink);font-weight:500}
+@media(max-width:700px){.logs{grid-template-columns:minmax(0,1fr)}.log li{grid-template-columns:90px minmax(0,1fr)}}
+footer{margin-top:64px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:24px 0 32px}
 footer .w{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 </style>
 <div id="home"><div class="w">
  <section class="hero">
-  <div class="feat">
-   <div><span class="badge"><i></i>Featured game</span><h1>Chess</h1><p>Take on a computer you can tune from 100 to 3000 Elo, or pass the board to a friend.</p>
-    <div class="acts"><button class="play" data-go="chess"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z" fill="currentColor"/></svg>Play now</button><button class="btn" id="rand">Surprise me</button></div></div>
-   <button class="dboard" data-go="chess" aria-label="Play chess: board replaying Morphy's Opera Game"></button>
+  <div>
+   <h1>Classic games, right in your browser.</h1>
+   <p>Chess, checkers, solitaire, crosswords and five more. Play the computer at your level or pass the device to a friend. Free, with no ads and no account.</p>
+   <div class="acts"><button class="play" data-go="chess">Play chess</button><button class="btn" id="rand">Random game</button></div>
   </div>
-  <section class="news"><h2>What’s new</h2><ol class="log">
-   <li><small>Today · Version 1.03</small>Word Search, Crossword and Checkers, new chess pieces and a brighter game-site look</li>
-   <li><small>Today · Version 1.02</small>A GitHub-style look: sidebar, game list and repository-style game pages</li>
-   <li><small>Today · Version 1.01</small>Games shelf, live chessboard and a new game toolbar</li>
-   <li><small>Today · Version 1.0</small>Six tabletop games, Elo-based chess and version numbers</li>
-  </ol></section>
+  <div class="feat"><button class="dboard" data-go="chess" aria-label="Play chess. The board is replaying Morphy's Opera Game."></button>
+   <div class="featbar"><span><b>Morphy vs Duke Karl &amp; Count Isouard</b>, Paris 1858</span><span class="live"><i></i>Replay</span></div></div>
  </section>
- <div id="recentWrap" hidden><div class="sec"><h2>Keep playing</h2></div><div class="recent" id="recent"></div></div>
+ <div id="recentWrap" hidden><div class="sec"><h2>Continue playing</h2></div><div class="recent" id="recent"></div></div>
  <div class="sec"><h2 id="secT">All games</h2><span id="count"></span></div>
  <div class="tiles" id="grid"></div>
+ <section class="logs"><div><h2 style="font-size:22px">What’s new</h2><p>Every update to Playbox, newest first.</p></div><ol class="log">
+  <li><small><b>Version 1.04</b>Today</small><span>A cleaner, more professional design: one typeface, flat game icons and calmer game boards</span></li>
+  <li><small><b>Version 1.03</b>Today</small><span>Word Search, Crossword and Checkers, and new chess pieces</span></li>
+  <li><small><b>Version 1.02</b>Today</small><span>Sidebar, game list and repository-style game pages</span></li>
+  <li><small><b>Version 1.01</b>Today</small><span>Games shelf, live chessboard and a new game toolbar</span></li>
+  <li><small><b>Version 1.0</b>Today</small><span>Six tabletop games, Elo-based chess and version numbers</span></li>
+ </ol></section>
 </div></div>
 
 <style>
-.gbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:20px 16px}
-.gbar .thumb{width:58px;border-radius:10px;overflow:hidden;flex:none;border:1px solid var(--line)}.gbar .thumb svg{display:block;width:100%;height:auto}
-#vt{font-size:clamp(26px,3.4vw,34px)}
-.vcat{font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.gbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:22px 18px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}.crumb a:hover{color:var(--ink)}
+.gtitle{display:flex;align-items:center;gap:12px}
+.gtitle .thumb{width:40px;height:40px;border-radius:9px;overflow:hidden;flex:none;outline:1px solid var(--line);outline-offset:-1px}.gtitle .thumb svg{display:block;width:100%;height:100%}
+#vt{font-size:24px}
+#vcat{font-size:13px;color:var(--mut)}
 .gact{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.stat{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:11px;font-weight:600;color:var(--mut);line-height:1.1}
-.stat b{font:600 19px var(--disp);color:var(--ink)}
-.gact .btn{min-height:46px}
-.stagep{position:relative;border:1px solid var(--line);border-radius:22px;padding:28px 12px;background:radial-gradient(700px 260px at 50% 0,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),var(--card)}
+.stats{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;height:38px}
+.stat{display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:var(--mut)}.stat+.stat{border-left:1px solid var(--line2)}
+.stat b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.stagep{border:1px solid var(--line);border-radius:12px;padding:32px 16px;background:var(--card2)}
 #stage{position:relative;margin:0 auto;width:fit-content;max-width:100%;user-select:none;-webkit-user-select:none}
 #stage canvas{display:block;max-width:100%;height:auto;border-radius:8px}
-.how{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-top:16px;padding:20px 24px}
-.how h2{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:8px}
-.how p{margin:0;color:var(--mut);font-size:16px;line-height:1.6;max-width:72ch}
-.ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:light-dark(#ffffffe6,#0d1117eb);color:var(--ink);border-radius:12px;padding:16px;z-index:20;animation:ovin .2s ease-out}
-.ov h3{font-size:clamp(30px,6vw,42px)}.ov p{margin:0 0 8px;color:var(--mut);font-weight:500}
+.how{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.how h2{font-size:18px}.how p{margin:0;color:var(--mut);font-size:15px;line-height:1.65;max-width:68ch}
+@media(max-width:700px){.how{grid-template-columns:minmax(0,1fr);gap:8px}}
+.ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:light-dark(#fffffff0,#0d1117f0);color:var(--ink);border-radius:10px;padding:16px;z-index:20;animation:ovin .18s ease-out}
+.ov h3{font-size:clamp(26px,5vw,34px)}.ov p{margin:0 0 10px;color:var(--mut)}
 .ov div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-@keyframes ovin{from{opacity:0;transform:scale(.97)}}
+@keyframes ovin{from{opacity:0}}
 #pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;touch-action:none;margin-top:12px}
-#pad button{width:60px;height:52px;border-radius:10px;border:1px solid var(--line);background:var(--btn);font:600 18px var(--disp)}
+#pad button{width:58px;height:50px;border-radius:8px;border:1px solid var(--line2);background:var(--btn);font:600 17px var(--font)}
 @media(pointer:fine){#pad{display:none}}
-@media(max-width:640px){.btn .t{display:none}.gact{margin-left:0;width:100%}.stagep{padding:18px 6px}}
+@media(max-width:640px){.btn .t{display:none}.gact{margin-left:0;width:100%}.stagep{padding:16px 6px}}
 </style>
 <div id="view" hidden><div class="w">
  <div class="gbar">
-  <button id="back" class="btn" aria-label="Back to all games"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg><span class="t">All games</span></button>
-  <span class="thumb" id="vthumb"></span><h2 id="vt"></h2><span class="vcat" id="vcat"></span>
+  <div>
+   <nav class="crumb" aria-label="Breadcrumb"><a href="#" id="back">Games</a><span aria-hidden="true">/</span><span id="vcat"></span></nav>
+   <div class="gtitle" style="margin-top:8px"><span class="thumb" id="vthumb"></span><h2 id="vt"></h2></div>
+  </div>
   <div class="gact">
-   <span class="stat">Score<b id="sc">0</b></span><span class="stat">Best<b id="bs">0</b></span>
-   <button id="pause" class="btn" hidden aria-label="Pause"><svg class="p0 ico" width="16" height="16" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9" stroke-width="2.4"/></svg><svg class="p1 ico" width="16" height="16" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
-   <button id="re" class="btn" aria-label="Restart"><svg class="ico" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.6"/><path d="M3.5 2v3h3"/></svg><span class="t">Restart</span></button>
+   <div class="stats"><span class="stat">Score <b id="sc">0</b></span><span class="stat">Best <b id="bs">0</b></span></div>
+   <button id="pause" class="btn" hidden aria-label="Pause"><svg class="p0 ico" width="15" height="15" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9" stroke-width="2.2"/></svg><svg class="p1 ico" width="15" height="15" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
+   <button id="re" class="btn" aria-label="Restart"><svg class="ico" width="15" height="15" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.6"/><path d="M3.5 2v3h3"/></svg><span class="t">Restart</span></button>
   </div>
  </div>
- <div class="stagep" id="stagep"><div id="stage"></div><div id="pad"></div></div>
- <section class="how"><h2><svg class="ico" width="20" height="20" viewBox="0 0 16 16"><path d="M2 3.5h4a2 2 0 0 1 2 2v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5h-4a2 2 0 0 0-2 2v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>How to play</h2><p id="help"></p></section>
+ <div class="stagep"><div id="stage"></div><div id="pad"></div></div>
+ <section class="how"><h2>How to play</h2><p id="help"></p></section>
 </div></div>
-<footer><div class="w"><span>Playbox: no ads, no trackers, no accounts. Best scores stay in this browser.</span><span id="ver">Version 1.03</span></div></footer>
+<footer><div class="w"><span>Playbox. No ads, no trackers, no accounts. Best scores are saved in this browser.</span><span id="ver">Version 1.04</span></div></footer>
 
-<script src="js/core.js?v=1.03"></script>
-<script src="js/chess.js?v=1.03"></script>
-<script src="js/checkers.js?v=1.03"></script>
-<script src="js/connect4.js?v=1.03"></script>
-<script src="js/ttt.js?v=1.03"></script>
-<script src="js/solitaire.js?v=1.03"></script>
-<script src="js/sudoku.js?v=1.03"></script>
-<script src="js/memory.js?v=1.03"></script>
-<script src="js/wordsearch.js?v=1.03"></script>
-<script src="js/crossword.js?v=1.03"></script>
-<script src="js/app.js?v=1.03"></script>
+<script src="js/core.js?v=1.04"></script>
+<script src="js/chess.js?v=1.04"></script>
+<script src="js/checkers.js?v=1.04"></script>
+<script src="js/connect4.js?v=1.04"></script>
+<script src="js/ttt.js?v=1.04"></script>
+<script src="js/solitaire.js?v=1.04"></script>
+<script src="js/sudoku.js?v=1.04"></script>
+<script src="js/memory.js?v=1.04"></script>
+<script src="js/wordsearch.js?v=1.04"></script>
+<script src="js/crossword.js?v=1.04"></script>
+<script src="js/app.js?v=1.04"></script>
 </body></html>

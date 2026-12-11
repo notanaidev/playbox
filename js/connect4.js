@@ -19,12 +19,12 @@ return{low,winAt,best};
 PB.css(`.c4w{display:grid;gap:12px;justify-items:center}
 .c4top,.c4{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1.2vw,9px);padding:0 clamp(6px,1.5vw,12px);width:min(520px,94vw)}
 .c4top span{aspect-ratio:1;border-radius:50%;transform:scale(.8);transition:opacity .15s;opacity:0}
-.c4top span.on{opacity:1}.c4top .R{background:#ff4f8b}.c4top .Y{background:#ffd23f}
-.c4{padding:clamp(6px,1.5vw,12px);background:#2e5bff;border-radius:20px;box-shadow:0 10px 0 #1b3bd1;touch-action:manipulation}
+.c4top span.on{opacity:1}.c4top .R{background:#e5484d}.c4top .Y{background:#f5c400}
+.c4{padding:clamp(6px,1.5vw,12px);background:#1f4fd1;border-radius:14px;touch-action:manipulation}
 .c4 button{aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--bg);box-shadow:inset 0 5px 0 rgba(0,0,0,.28);position:relative}
 .c4 .d{position:absolute;inset:5%;border-radius:50%;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2),inset 0 4px 0 rgba(255,255,255,.4)}
 .c4 .d::after{content:'';position:absolute;inset:28%;border-radius:50%;border:3px solid rgba(255,255,255,.25)}
-.c4 .R .d{background:#ff4f8b}.c4 .Y .d{background:#ffd23f}
+.c4 .R .d{background:#e5484d}.c4 .Y .d{background:#f5c400}
 .c4 .win .d{animation:c4w .6s ease-in-out infinite alternate}@keyframes c4w{to{transform:scale(.82);box-shadow:0 0 0 4px #fff}}`);
 PB.G.connect4={name:'Connect Four',cat:'Board',blurb:'Drop discs and line up four before the computer does.',help:'Click or tap a column to drop a disc. Four in a row in any direction wins. Starting player swaps each round. Score is your win streak against the computer.',
 art:`<rect width="160" height="100" fill="#ff8fb8"/><rect x="30" y="10" width="100" height="84" rx="8" fill="#2e5bff"/>${[...Array(42)].map((_,i)=>{const c=i%7,r=i/7|0,v=['','','','','','','','','','','','','','','','','','','','','','','','','Y','','','','','','R','Y','','','','R','R','R','Y','Y','',''][i]||'';return `<circle cx="${38.5+c*14}" cy="${19+r*13.2}" r="5.4" fill="${v=='R'?'#ff4f8b':v=='Y'?'#ffd23f':'#ffeaf2'}"/>`}).join('')}<circle cx="94.5" cy="5" r="5.4" fill="#ff4f8b"/>`,

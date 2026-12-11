@@ -28,7 +28,7 @@ return{start,moves,play,best,side,king};
 /*END*/})();
 const CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z" fill="#ffd23f" stroke="#8a5a00" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 PB.css(`.ckw{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:flex-start;width:min(880px,94vw)}
-.ckb{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:min(520px,94vw,calc(100vh - 220px));min-width:280px;aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:0 0 0 8px #4a2e1a,0 12px 0 8px #2e1c0f;margin:8px 8px 22px}
+.ckb{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:min(520px,94vw,calc(100vh - 220px));min-width:280px;aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line);margin:0}
 .ckb button{border:0;padding:0;margin:0;position:relative;display:grid;place-items:center;cursor:pointer}
 .ckb .l{background:#f3dcb8;cursor:default}.ckb .d{background:#a0704a}
 .ckb .last{box-shadow:inset 0 0 0 100px rgba(255,210,63,.25)}.ckb .sel{box-shadow:inset 0 0 0 4px #ffd23f}

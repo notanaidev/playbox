@@ -17,10 +17,10 @@ PB.css(`.memw{display:grid;gap:12px;justify-items:center}
 .mc{border:0;padding:0;background:none;aspect-ratio:3/4;width:var(--cw)}
 .mc .in{position:relative;display:block;width:100%;height:100%;transition:transform .42s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
 .mc.up .in{transform:rotateY(180deg)}
-.mc .fr,.mc .bk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;box-shadow:0 5px 0 rgba(17,21,46,.25)}
-.mc .fr{background:repeating-linear-gradient(45deg,#2e5bff 0 8px,#3a66ff 8px 16px);border:3px solid #fff}
-.mc .fr::after{content:'';width:34%;aspect-ratio:1;background:#ffd23f;border-radius:30%;transform:rotate(45deg);box-shadow:0 0 0 4px rgba(255,255,255,.35)}
-.mc .bk{background:#fff;transform:rotateY(180deg);border:3px solid #e2e7ff}.mc .bk svg{width:62%;height:62%}
+.mc .fr,.mc .bk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.mc .fr{background:#1f4fd1;border:1px solid #3a63e0}
+.mc .fr::after{content:'';width:26%;aspect-ratio:1;border:2px solid rgba(255,255,255,.55);border-radius:6px;transform:rotate(45deg)}
+.mc .bk{background:#fff;transform:rotateY(180deg);border:1px solid #d0d7de}.mc .bk svg{width:62%;height:62%}
 .mc.ok .bk{border-color:#7ee081;animation:mok .5s ease}.mc.ok{opacity:.75}
 .mc.no .in{animation:mno .4s ease}
 @keyframes mok{40%{transform:rotateY(180deg) scale(1.1)}}@keyframes mno{0%,100%{transform:rotateY(180deg)}25%{transform:rotateY(180deg) translateX(-6px)}75%{transform:rotateY(180deg) translateX(6px)}}

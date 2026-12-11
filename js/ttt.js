@@ -1,13 +1,13 @@
 PB.css(`.tw{display:grid;gap:12px;justify-items:center}
 .tsb{display:flex;gap:10px}.tsb div{background:var(--card);border-radius:14px;padding:8px 16px;text-align:center;font-weight:800;color:var(--mut);min-width:84px;box-shadow:0 3px 0 var(--line)}
-.tsb b{display:block;font:600 28px var(--font);color:var(--ink)}.tsb .on{outline:3px solid var(--pink)}
-.ttt{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(380px,88vw);padding:10px;background:#1b2470;border-radius:20px;box-shadow:0 8px 0 #121856}
-.ttt button{aspect-ratio:1;border:0;border-radius:14px;background:#26307f;padding:14%;transition:background .15s}
-.ttt button:not([disabled]):hover{background:#2f3a96}.ttt button[disabled]{cursor:default}
+.tsb b{display:block;font:600 28px var(--font);color:var(--ink)}.tsb .on{outline:2px solid var(--blue);outline-offset:-1px}
+.ttt{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(380px,88vw);padding:10px;background:var(--line);border-radius:14px}
+.ttt button{aspect-ratio:1;border:0;border-radius:14px;background:var(--card);padding:14%;transition:background .15s}
+.ttt button:not([disabled]):hover{background:var(--card2)}.ttt button[disabled]{cursor:default}
 .ttt svg{width:100%;height:100%;overflow:visible}
 .ttt .dr{stroke-dasharray:100;stroke-dashoffset:100;animation:tdraw .28s ease-out forwards}.ttt .dr2{animation-delay:.14s}
 @keyframes tdraw{to{stroke-dashoffset:0}}
-.ttt .win{background:#3a47b8;animation:twin .6s ease .2s}@keyframes twin{50%{transform:scale(1.08)}}
+.ttt .win{background:var(--sel);animation:twin .6s ease .2s}@keyframes twin{50%{transform:scale(1.08)}}
 .tline{position:absolute;inset:10px;pointer-events:none;width:calc(100% - 20px);height:calc(100% - 20px)}
 #tmsg{font:600 24px var(--font);margin:0;min-height:1.2em}`);
 PB.G.ttt={name:'Tic-tac-toe',cat:'Board',blurb:'Three in a row against a sharp computer, or a friend.',help:'Get three in a row. Starting player swaps each round. Against the computer, score is your win streak; a loss resets it.',
@@ -25,12 +25,12 @@ start(h){
  const winOf=s=>{for(const l of W)if(s[l[0]]&&s[l[0]]==s[l[1]]&&s[l[0]]==s[l[2]])return{p:s[l[0]],l};return s.includes('')?null:{p:'D'}};
  const mm=(s,me)=>{const w=winOf(s);if(w)return w.p=='O'?10:w.p=='X'?-10:0;let best=me?-99:99;for(let i=0;i<9;i++)if(!s[i]){s[i]=me?'O':'X';const v=mm(s,!me)*.9;s[i]='';best=me?Math.max(best,v):Math.min(best,v)}return best};
  const mark=(i,p)=>{a[i]=p;const c=cells[i];c.disabled=true;c.setAttribute('aria-label',`Square ${i+1}, ${p}`);
-  c.innerHTML=p=='X'?'<svg viewBox="0 0 100 100"><path class="dr" pathLength="100" d="M18 18L82 82" stroke="#ff4f8b" stroke-width="16" stroke-linecap="round"/><path class="dr dr2" pathLength="100" d="M82 18L18 82" stroke="#ff4f8b" stroke-width="16" stroke-linecap="round"/></svg>'
-  :'<svg viewBox="0 0 100 100"><circle class="dr" pathLength="100" cx="50" cy="50" r="33" fill="none" stroke="#ffd23f" stroke-width="15" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>';h.sfx[p=='X'?'move':'tap']()};
+  c.innerHTML=p=='X'?'<svg viewBox="0 0 100 100"><path class="dr" pathLength="100" d="M18 18L82 82" stroke="#4493f8" stroke-width="14" stroke-linecap="round"/><path class="dr dr2" pathLength="100" d="M82 18L18 82" stroke="#4493f8" stroke-width="14" stroke-linecap="round"/></svg>'
+  :'<svg viewBox="0 0 100 100"><circle class="dr" pathLength="100" cx="50" cy="50" r="33" fill="none" stroke="#e5484d" stroke-width="13" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>';h.sfx[p=='X'?'move':'tap']()};
  const status=()=>{msg.textContent=dead?msg.textContent:mode=='2p'?`${turn} to move`:turn=='X'?'Your move':'Computer is thinking…';sb[0].classList.toggle('on',!dead&&turn=='X');sb[2].classList.toggle('on',!dead&&turn=='O')};
  const end=r=>{dead=1;cells.forEach(c=>c.disabled=true);tally[r.p]++;sb[0].querySelector('b').textContent=tally.X;sb[1].querySelector('b').textContent=tally.D;sb[2].querySelector('b').textContent=tally.O;
   if(r.l){r.l.forEach(i=>cells[i].classList.add('win'));const P=i=>[(i%3)*100+50,(i/3|0)*100+50],[x1,y1]=P(r.l[0]),[x2,y2]=P(r.l[2]),dx=(x2-x1)*.18,dy=(y2-y1)*.18;
-   line.innerHTML=`<path class="dr" pathLength="100" d="M${x1-dx} ${y1-dy}L${x2+dx} ${y2+dy}" stroke="#fff" stroke-width="10" stroke-linecap="round" style="animation-delay:.25s"/>`}
+   line.innerHTML=`<path class="dr" pathLength="100" d="M${x1-dx} ${y1-dy}L${x2+dx} ${y2+dy}" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" style="animation-delay:.25s"/>`}
   if(mode!='2p'){streak=r.p=='X'?streak+1:r.p=='O'?0:streak;h.score(streak)}
   msg.textContent=r.p=='D'?'Draw':mode=='2p'?`${r.p} wins!`:r.p=='X'?'You win!':'Computer wins';
   (r.p=='D'?h.sfx.step:r.p=='O'&&mode!='2p'?h.sfx.lose:h.sfx.win)();nx.hidden=false;nx.focus({preventScroll:true});status()};

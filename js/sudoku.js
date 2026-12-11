@@ -15,7 +15,7 @@ return{solve,make,BOX};
 /*END*/})();
 PB.css(`.sdw{display:grid;gap:12px;justify-items:center}
 .sdbar{display:flex;gap:16px;font-weight:800;color:var(--mut);flex-wrap:wrap;justify-content:center}.sdbar b{font:600 20px var(--font);color:var(--ink)}
-.sd{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:min(500px,94vw);aspect-ratio:1;background:#1b2470;border:3px solid #1b2470;border-radius:12px;overflow:hidden;gap:1px;box-shadow:0 8px 0 #121856}
+.sd{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:min(500px,94vw);aspect-ratio:1;background:var(--mut);border:2px solid var(--mut);border-radius:8px;overflow:hidden;gap:1px}
 .sd button{border:0;padding:0;background:light-dark(#fff,#1d2350);color:var(--ink);font:600 clamp(18px,5vw,28px) var(--font);position:relative;display:grid;place-items:center}
 .sd button:nth-child(9n+3),.sd button:nth-child(9n+6){margin-right:2px}.sd .rb{margin-bottom:2px}
 .sd .giv{color:var(--ink)}.sd .usr{color:#2e5bff}.sd .bad{color:#e11d48;background:light-dark(#ffe4ea,#4a1f33)}
@@ -24,7 +24,7 @@ PB.css(`.sdw{display:grid;gap:12px;justify-items:center}
 .sd .pop{animation:sdp .25s ease}@keyframes sdp{50%{transform:scale(1.25)}}
 .sd .glow{animation:sdg .6s ease}@keyframes sdg{50%{background:#7ee081}}
 .sdpad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;width:min(500px,94vw)}
-.sdpad button{border:0;border-radius:12px;background:var(--card);box-shadow:0 3px 0 var(--line);font:600 clamp(20px,5vw,28px) var(--font);color:var(--ink);padding:6px 0;line-height:1}
+.sdpad button{border:0;border-radius:8px;background:var(--card);border:1px solid var(--line);font:600 clamp(20px,5vw,28px) var(--font);color:var(--ink);padding:6px 0;line-height:1}
 .sdpad button small{display:block;font:700 11px Nunito,sans-serif;color:var(--mut)}.sdpad button[disabled]{opacity:.3}`);
 const LV=[['Easy',38,300],['Medium',30,600],['Hard',25,1000]];
 PB.G.sudoku={name:'Sudoku',cat:'Puzzle',blurb:'Fill the grid so every row, column and box has 1 to 9.',help:'Pick a square, then a number (or type 1 to 9; arrows move). Notes mode pencils in small candidates. Three mistakes and the puzzle is over. Every puzzle has exactly one solution.',

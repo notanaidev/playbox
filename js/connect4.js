@@ -36,7 +36,7 @@ start(h){
  <div class="c4top">${'<span></span>'.repeat(7)}</div><div class="c4">${'<button></button>'.repeat(42)}</div><p class="tmsg" aria-live="polite" style="font:600 24px var(--font);margin:0;min-height:1.2em"></p><button class="play" hidden>Next round</button>`;
  h.stage.append(w);
  const cells=[...w.querySelectorAll('.c4 button')],tops=[...w.querySelectorAll('.c4top span')],msg=w.querySelector('.tmsg'),nx=w.querySelector('.play'),sb=w.querySelectorAll('.tsb div');
- cells.forEach((c,i)=>{c.dataset.c=i%7;c.setAttribute('aria-label',`Column ${i%7+1}`)});
+ cells.forEach((c,i)=>{c.dataset.c=i%7;c.setAttribute('aria-label',`Row ${Math.floor(i/7)+1}, column ${i%7+1}`)});
  const cpuTurn=()=>mode!='2p'&&turn=='Y';
  const showHover=()=>tops.forEach((t,i)=>{t.className=(i==hov&&!dead&&!cpuTurn()&&C4.low(b,i)>=0?'on ':'')+turn});
  const status=()=>{if(!dead)msg.textContent=mode=='2p'?`${turn=='R'?'Red':'Yellow'} to move`:turn=='R'?'Your move':'Computer is thinking…';sb[0].classList.toggle('on',!dead&&turn=='R');sb[2].classList.toggle('on',!dead&&turn=='Y');showHover()};

@@ -1,44 +1,48 @@
 # Playbox
 
-An ad-free site of classic games you could play at a real table: no ads, no trackers, no accounts.
+An ad-free collection of classic browser games.
 
-**Board:** Chess, Connect Four, Tic-tac-toe
-**Cards:** Solitaire
-**Puzzle:** Sudoku, Memory
-
-## Run it
-
-It is plain HTML and JavaScript with no build step. Open `index.html` in a browser, or serve the folder:
+## Run locally
 
 ```sh
-npx serve .
+npm install
+npm run build
+npx wrangler pages dev dist
 ```
 
-## Layout
+The site is plain HTML and JavaScript. Cloudflare Pages Functions provide the API.
 
-- `index.html`: home page, game view and shared styles
-- `js/core.js`: shared shell for every game (sound synth, particles, pause, overlays, input helpers, best scores in localStorage)
-- `js/<game>.js`: one file per game; each registers itself on `PB.G`
-- `js/app.js`: home page grid, search, categories and `#game` routing
+## Structure
 
-## Adding a game
+- `index.html`: home page and game view
+- `js/`: browser game code and shared shell
+- `js/account.js`: Google sign-in UI, personal score sync, and public leaderboard UI
+- `functions/`: Cloudflare Pages Functions API
+- `functions/_lib/auth.js`: Better Auth configuration; Google OAuth only, no custom password or session cryptography
+- `migrations/0001_auth_and_scores.sql`: Better Auth and per-game score schema
+- `scripts/build.js`: copies static site assets into `dist/`
 
-Create `js/mygame.js`:
+## Cloudflare setup
 
-```js
-PB.G.mygame = {
-  name: 'My game', cat: 'Board', blurb: 'One line for the card.', help: 'How to play.',
-  art: '<rect width="160" height="100" fill="#2e5bff"/>', // SVG for the 160x100 card
-  start(h) { /* build into h.stage; use h.loop, h.keys, h.score, h.over ... */ }
-};
-```
+Pages project: `playboxgames`
+Production URL: https://playboxgames.pages.dev
+D1 binding: `DB` → database `playbox`
 
-then add a `<script src="js/mygame.js"></script>` tag before `js/app.js` in `index.html`.
+Required production variables:
 
-## Credits
+- `BETTER_AUTH_URL`: `https://playboxgames.pages.dev`
+- `BETTER_AUTH_SECRET`: secret value stored in Cloudflare
+- `GOOGLE_CLIENT_ID`: Google OAuth web client ID
+- `GOOGLE_CLIENT_SECRET`: Google OAuth client secret stored as a Cloudflare secret
 
-Chess pieces by Uray M. János (2013–2018), based on the Wikimedia Commons chess set, licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+Google's authorized redirect URI:
 
-The chess computer is [Stockfish](https://stockfishchess.org) 19, lite single-threaded WebAssembly build from [stockfish.js](https://github.com/nmrugg/stockfish.js) by Nathan Rugg, in `js/sf/`. It is licensed GPL v3 (see `js/sf/COPYING.txt`); source code is available at those links.
+`https://playboxgames.pages.dev/api/auth/callback/google`
 
-Daily Word uses word lists from [SCOWL](http://wordlist.aspell.net/) via the `wordlist-english` package. Copyright 2000-2016 Kevin Atkinson; permission to use, copy, modify, distribute and sell these word lists is granted without fee, provided the copyright notice appears in all copies.
+Google scopes requested by the app are limited to `openid`, `email`, and `profile`. Do not put OAuth secrets in this repository.
+
+## Scores and privacy
+
+Signed-in users can sync their best scores for supported games. Public leaderboard responses contain only display name, game, score, and timestamp. Email addresses are not selected or returned by the public leaderboard endpoint.
+
+The leaderboard is community-submitted: client-side game scores are bounded and validated, but the current games do not provide server-verifiable replay proofs. It should not be treated as a cheat-proof competitive ranking.

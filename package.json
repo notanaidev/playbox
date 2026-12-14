@@ -1,0 +1,9 @@
+{
+  "name": "playbox",
+  "private": true,
+  "type": "module",
+  "scripts": {},
+  "dependencies": {
+    "better-auth": "1.7.5"
+  }
+}

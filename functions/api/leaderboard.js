@@ -20,12 +20,12 @@ export async function onRequest({ request, env }) {
   ).bind(game).all();
 
   // Deliberately whitelist public fields: never serialize user/account/session records or emails.
-  const entries = (result.results || []).map((row) => ({
-    displayName: String(row.display_name || "Player").slice(0, 32),
-    game: row.game_id,
-    score: row.score,
-    updatedAt: row.updated_at,
-  }));
+  const entries = (result.results || []).map((row) => {
+    const candidate = String(row.display_name || "Player").slice(0, 32);
+    // Never publish an email-like string as a display name.
+    const displayName = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(candidate) ? "Player" : candidate;
+    return { displayName, game: row.game_id, score: row.score, updatedAt: row.updated_at };
+  });
   return Response.json({ game, entries }, {
     headers: { "Cache-Control": "public, max-age=30, s-maxage=30" },
   });

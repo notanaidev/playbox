@@ -83,7 +83,7 @@ function run(id){
   score(n){score=n;scEl.textContent=n;if(n>best){best=n;store.set(id,n);bsEl.textContent=n}},
   add(n){h.score(score+n)},
   get value(){return score},
-  over(title,win,sub){if(ended)return;ended=true;cancelAnimationFrame(raf);(win?S.win:S.lose)();const nb=score>best0&&score>0;
+  over(title,win,sub){if(ended)return;ended=true;cancelAnimationFrame(raf);(win?S.win:S.lose)();if(score>0&&id!=='blackjack'&&window.PlayboxAccount?.submitScore)window.PlayboxAccount.submitScore(id,score);const nb=score>best0&&score>0;
    overlay(title,(sub||`Score ${score}`)+(nb?' · New best!':best?` · Best ${best}`:''),[['Play again',()=>run(id)],['All games',()=>location.hash='']])},
   ready(title,sub,f){let done=0;const go=()=>{if(done)return;done=1;o.remove();f()};const o=overlay(title,sub,[['Start',go]],go);
    on(window,'keydown',e=>{if(!done&&(KEY[e.key]||e.key=='Enter')){e.preventDefault();go()}})},

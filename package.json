@@ -1,0 +1,11 @@
+{
+  "name": "playbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "better-auth": "1.7.5"
+  }
+}

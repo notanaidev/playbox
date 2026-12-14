@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playbox — Classic games, right in your browser</title>
-<meta name="description" content="Chess, cards, puzzles and more. Play free, with no ads, trackers or accounts.">
+<meta name="description" content="Chess, cards, puzzles and more. Play free, with no ads or trackers. Sign in to save your best scores.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playboxgames.pages.dev/">
 <meta property="og:title" content="Playbox — Classic games, right in your browser">
-<meta property="og:description" content="Chess, cards, puzzles and more. Play free, with no ads, trackers or accounts.">
+<meta property="og:description" content="Chess, cards, puzzles and more. Play free, with no ads or trackers. Sign in to save your best scores.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Playbox — Classic games, right in your browser">
-<meta name="twitter:description" content="Chess, cards, puzzles and more. Play free, with no ads, trackers or accounts.">
+<meta name="twitter:description" content="Chess, cards, puzzles and more. Play free, with no ads or trackers. Sign in to save your best scores.">
 <meta name="theme-color" content="#11152e">
 <meta name="claude:search" content="Playbox is an ad-free website of classic games: Chess, Checkers, Connect Four, Tic-tac-toe, Solitaire, Sudoku, Memory, Blackjack, Battleship, Daily Word, Word Search and Crossword, playable against the computer or a friend. A restrained, professional dark design with a featured live chessboard, a grid of game cards with flat icons, categories, search and a changelog.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,7 +111,7 @@ footer .w{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
  <section class="hero">
   <div>
    <h1>Classic games, right in your browser.</h1>
-   <p>Play chess, cards, puzzles and word games against the computer or pass the device to a friend. Free, with no ads and no account.</p>
+   <p>Play chess, cards, puzzles and word games against the computer or pass the device to a friend. Free, with no ads or trackers. Sign in to save your best scores across devices.</p>
    <div class="acts"><button class="play" data-go="chess">Play chess</button><button class="btn" id="rand">Random game</button></div>
   </div>
   <div class="feat"><button class="dboard" data-go="chess" aria-label="Play chess. The board is replaying Morphy's Opera Game."></button>
@@ -178,7 +178,7 @@ footer .w{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
  <div class="stagep"><div id="stage"></div><div id="pad"></div></div>
  <section class="how"><h2>How to play</h2><p id="help"></p></section>
 </div></div>
-<footer><div class="w"><span>Playbox. No ads, no trackers, no accounts. Best scores are saved in this browser. Chess pieces by Uray M. János, <a href="https://creativecommons.org/licenses/by-sa/3.0/" style="text-decoration:underline">CC BY-SA</a>. Chess computer: <a href="https://github.com/nmrugg/stockfish.js" style="text-decoration:underline">Stockfish</a>, GPL v3.</span><span id="ver">Version 1.12</span></div></footer>
+<footer><div class="w"><span>Playbox. No ads, no trackers. Sign in to sync best scores and join the public leaderboards. Scores are community-submitted and may be unverified. Chess pieces by Uray M. János, <a href="https://creativecommons.org/licenses/by-sa/3.0/" style="text-decoration:underline">CC BY-SA</a>. Chess computer: <a href="https://github.com/nmrugg/stockfish.js" style="text-decoration:underline">Stockfish</a>, GPL v3.</span><span id="ver">Version 1.12</span></div></footer>
 
 <script src="js/core.js?v=1.12"></script>
 <script src="js/chess.js?v=1.12"></script>
@@ -194,4 +194,22 @@ footer .w{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 <script src="js/wordsearch.js?v=1.12"></script>
 <script src="js/crossword.js?v=1.12"></script>
 <script src="js/app.js?v=1.12"></script>
+<script src="js/account.js?v=1.0"></script>
+<style>
+.pb-dialog{width:min(440px,calc(100vw - 28px));max-width:none;max-height:min(80vh,680px);padding:0;border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px #0005}
+.pb-dialog::backdrop{background:#080b12a8;backdrop-filter:blur(3px)}
+.pb-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.pb-dialog-head h2{font-size:18px}
+.pb-dialog-body{padding:20px;display:grid;gap:14px}
+.pb-dialog-body p{margin:0}
+.pb-muted{font-size:14px;color:var(--mut);line-height:1.55}
+.pb-account-name{font-weight:600;font-size:18px}
+.pb-leaderboard-controls select{width:100%;min-height:38px;padding:7px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--btn);color:var(--ink);font:inherit}
+.pb-leaderboard-list{list-style:none;padding:0;margin:0;display:grid;gap:2px;max-height:52vh;overflow:auto}
+.pb-leaderboard-list li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 8px;border-bottom:1px solid var(--line);font-size:14px}
+.pb-rank{color:var(--mut);font-variant-numeric:tabular-nums}
+.pb-player{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb-leaderboard-list strong{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.tr{gap:6px}.pb-dialog-body{padding:16px}}
+</style>
 </body></html>
